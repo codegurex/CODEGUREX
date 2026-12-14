@@ -7,12 +7,12 @@ export const SITE = {
   name: "CodeGurex",
   person: "José Alejandro Gutiérrez Guerrero",
   personShort: "José Gutiérrez",
-  email: "contacto@codegurex.com",
+  email: "gurex-gurex@outlook.com",
   phone: "+593963223403",
   phoneDisplay: "+593 96 322 3403",
   whatsapp: "https://wa.me/593963223403",
   github: "https://github.com/gurexdev",
-  linkedin: "https://www.linkedin.com/in/codegurex/",
+  linkedin: "https://www.linkedin.com/in/gurexdev/",
   analyticsId: "G-3NH66XEY32",
   updated: "2026-12-14",
 };
@@ -39,8 +39,8 @@ export const NAV = [
   ["cybersecurity", L("Ciberseguridad", "Cybersecurity")],
   ["openSource", L("Open Source", "Open Source")],
   ["projects", L("Proyectos", "Projects")],
-  ["research", L("Investigación", "Research")],
-  ["engineering", L("Ingeniería", "Engineering")],
+  ["research", L("Artículos", "Articles")],
+  ["engineering", L("Desarrollo", "Development")],
   ["about", L("Sobre mí", "About")],
 ];
 
@@ -55,20 +55,19 @@ export const UI = {
   contact: L("Contacto", "Contact"),
   home: L("Inicio", "Home"),
   breadcrumb: L("Ruta de navegación", "Breadcrumb"),
-  tagline: "Cybersecurity. Engineering. Open Source.",
-  concept: L(
-    ["Desarrollo tecnología.", "Investigo seguridad.", "Construyo herramientas."],
-    ["I build technology.", "I research security.", "I create tools."],
-  ),
+  tagline: "Full-Stack Developer & Cybersecurity",
+  role: "Full-Stack Developer & Cybersecurity",
+  // Home headline: two lines, the second in grey.
+  headline: L(["Desarrollo full-stack", "y ciberseguridad."], ["Full-stack development", "and cybersecurity."]),
   footerAbout: L(
-    "Práctica técnica independiente y laboratorio de código abierto de José Alejandro Gutiérrez Guerrero. Seguridad de aplicaciones, herramientas propias e ingeniería de software.",
-    "Independent technology practice and open-source lab of José Alejandro Gutiérrez Guerrero. Application security, my own tools and software engineering.",
+    "José Alejandro Gutiérrez Guerrero, Full-Stack Developer & Cybersecurity. Desarrollo de aplicaciones web y SaaS, pruebas de seguridad de aplicaciones y APIs, y herramientas open source.",
+    "José Alejandro Gutiérrez Guerrero, Full-Stack Developer & Cybersecurity. Web and SaaS application development, application and API security testing, and open-source tools.",
   ),
   footerNote: L(
     "Todo lo publicado aquí se puede verificar. El estado de cada proyecto y herramienta se indica de forma explícita, y lo que no existe todavía no aparece como si existiera.",
     "Everything published here can be verified. The status of every project and tool is stated explicitly, and nothing that does not exist yet is shown as if it did.",
   ),
-  location: L("Trabajo remoto · Español e inglés", "Remote work · Spanish and English"),
+  location: L("Trabajo remoto · Disponible para proyectos en cualquier país", "Remote · Available for projects worldwide"),
   privacyPrefs: L("Preferencias de privacidad", "Privacy preferences"),
   privacy: L("Privacidad", "Privacy"),
   security: L("Seguridad", "Security"),

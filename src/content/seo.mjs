@@ -4,81 +4,81 @@ import { L } from "./site.mjs";
 // Detail pages (services, tools, projects, articles) build theirs from their own data.
 export const PAGE_SEO = {
   home: {
-    title: L("CodeGurex — Seguridad web, APIs y desarrollo de software", "CodeGurex — Application Security & Software Engineering"),
+    title: L("José Gutiérrez — Desarrollo full-stack y ciberseguridad", "José Gutiérrez — Full-Stack Developer & Cybersecurity"),
     description: L(
-      "Pruebas de seguridad para aplicaciones web y APIs, herramientas open source y desarrollo de software seguro. Práctica independiente de José Gutiérrez, 100 % remota.",
-      "Web application and API security testing, open-source security tools and secure software development. Independent practice of José Gutiérrez, fully remote.",
+      "Full-Stack Developer & Cybersecurity: desarrollo de aplicaciones web y SaaS con Next.js y Supabase, pruebas de seguridad de aplicaciones y APIs basadas en OWASP.",
+      "Full-Stack Developer & Cybersecurity: web and SaaS development with Next.js and Supabase, plus OWASP-based web application and API security testing.",
     ),
   },
   cybersecurity: {
-    title: L("Pruebas de seguridad web y APIs | CodeGurex", "Web App & API Security Testing | CodeGurex"),
+    title: L("Pruebas de seguridad web y APIs (OWASP) | CodeGurex", "Web App & API Security Testing (OWASP) | CodeGurex"),
     description: L(
-      "Revisiones de seguridad autorizadas para aplicaciones web, APIs, infraestructura cloud y funciones con IA, guiadas por OWASP, con alcance escrito y evidencia.",
-      "Authorized security testing for web applications, APIs, cloud infrastructure and AI/LLM features, guided by OWASP, with a written scope and reproducible evidence.",
+      "Pruebas de seguridad autorizadas para aplicaciones web, APIs REST, infraestructura cloud y aplicaciones con IA, basadas en OWASP ASVS, WSTG y API Security Top 10.",
+      "Authorized security testing for web applications, REST APIs, cloud infrastructure and AI applications, based on OWASP ASVS, WSTG and the API Security Top 10.",
     ),
-    h1: L("Seguridad para aplicaciones web, APIs e infraestructura", "Security for web applications, APIs and infrastructure"),
+    h1: L("Pruebas de seguridad para aplicaciones web, APIs e infraestructura", "Security testing for web applications, APIs and infrastructure"),
   },
   services: {
-    title: L("Servicios de seguridad e ingeniería | CodeGurex", "Security and engineering services | CodeGurex"),
+    title: L("Servicios de desarrollo y ciberseguridad | CodeGurex", "Development & Cybersecurity Services | CodeGurex"),
     description: L(
-      "Servicios de seguridad de aplicaciones, APIs, infraestructura e IA, y servicios de ingeniería de software: alcance, método, entregables y limitaciones.",
-      "Application, API, infrastructure and AI security services, plus software engineering services: scope, method, deliverables and limitations for each.",
+      "Servicios de ciberseguridad (pruebas de seguridad web, APIs, cloud e IA) y de desarrollo full-stack (sitios, SaaS, software a medida, APIs y automatización).",
+      "Cybersecurity services (web, API, cloud and AI security testing) and full-stack development services (websites, SaaS, custom software, APIs and automation).",
     ),
     h1: L("Servicios", "Services"),
   },
   openSource: {
-    title: L("Herramientas de seguridad open source | CodeGurex", "Open-source security tools | CodeGurex"),
+    title: L("Herramientas de seguridad open source | CodeGurex", "Open-Source Security Tools | CodeGurex"),
     description: L(
-      "Catálogo de herramientas de seguridad y redes de código abierto, verificado contra GitHub: estado, lenguaje, licencia, versión e instalación de cada una.",
-      "Catalog of open-source security and networking tools, verified against GitHub: status, language, license, version and installation for each one.",
+      "Herramientas open source de ciberseguridad y redes escritas en Python: gestor de contraseñas, detector de phishing y escáner de puertos, verificadas contra GitHub.",
+      "Open-source cybersecurity and networking tools written in Python: password manager, phishing detector and port scanner, verified against GitHub.",
     ),
-    h1: L("Herramientas de código abierto", "Open-source tools"),
+    h1: L("Herramientas open source", "Open-source tools"),
   },
   projects: {
-    title: L("Proyectos de software y seguridad | CodeGurex", "Software and security projects | CodeGurex"),
+    title: L("Portafolio: proyectos web, SaaS y seguridad | CodeGurex", "Portfolio: Web, SaaS & Security Projects | CodeGurex"),
     description: L(
-      "Proyectos reales de software, SaaS y seguridad con su estado verificable: qué problema resuelven, cómo están construidos y qué evidencia los respalda.",
-      "Real software, SaaS and security projects with a verifiable status: the problem each one solves, how it is built and the evidence behind it.",
+      "Portafolio de proyectos full-stack: plataformas SaaS, sitios web y aplicaciones con Next.js, Supabase y PostgreSQL, con estado, stack y evidencia de cada uno.",
+      "Full-stack project portfolio: SaaS platforms, websites and applications built with Next.js, Supabase and PostgreSQL, with the status, stack and evidence of each.",
     ),
     h1: L("Proyectos", "Projects"),
   },
   research: {
-    title: L("Investigación en seguridad y software | CodeGurex", "Security and software research | CodeGurex"),
+    title: L("Artículos de ciberseguridad y desarrollo | CodeGurex", "Cybersecurity & Development Articles | CodeGurex"),
     description: L(
-      "Artículos técnicos sobre seguridad de aplicaciones, Row Level Security, pentesting web y desarrollo de software, escritos desde proyectos reales.",
-      "Technical articles on application security, Row Level Security, web pentesting and software development, written from real projects.",
+      "Artículos técnicos sobre seguridad de aplicaciones, Row Level Security en Supabase, pentesting web y desarrollo de software, escritos desde proyectos reales.",
+      "Technical articles on application security, Row Level Security in Supabase, web penetration testing and software development, written from real projects.",
     ),
-    h1: L("Investigación", "Research"),
+    h1: L("Artículos", "Articles"),
   },
   labs: {
-    title: L("Laboratorio y experimentos de seguridad | CodeGurex", "Security lab and experiments | CodeGurex"),
+    title: L("Laboratorio de ciberseguridad defensiva | CodeGurex", "Defensive Security Lab | CodeGurex"),
     description: L(
-      "Experimentos y herramientas internas de seguridad defensiva que todavía no son públicas, y lo que estoy estudiando. Sin promesas de producto ni fechas.",
-      "Defensive security experiments and internal tools that are not public yet, and what I am studying. No product promises and no dates.",
+      "Proyectos de ciberseguridad defensiva en desarrollo, como detección de fuerza bruta en logs de autenticación, y la formación técnica en curso.",
+      "Defensive cybersecurity projects in progress, such as brute-force detection in authentication logs, and ongoing technical training.",
     ),
     h1: L("Laboratorio", "Labs"),
   },
   engineering: {
-    title: L("Desarrollo de software seguro a medida | CodeGurex", "Secure Custom Software Development | CodeGurex"),
+    title: L("Desarrollo full-stack: Next.js y Supabase | CodeGurex", "Full-Stack Development: Next.js & Supabase | CodeGurex"),
     description: L(
-      "Sitios web, aplicaciones SaaS y sistemas a medida con autorización en la base de datos, pruebas automatizadas y despliegue verificable. Trabajo remoto.",
-      "Websites, SaaS applications and custom systems with database-level authorization, automated tests and verifiable deployment. Fully remote.",
+      "Desarrollo full-stack de aplicaciones web y SaaS con Next.js, React, TypeScript, Supabase y PostgreSQL: Row Level Security, pruebas automatizadas y CI/CD.",
+      "Full-stack web and SaaS development with Next.js, React, TypeScript, Supabase and PostgreSQL: Row Level Security, automated testing and CI/CD.",
     ),
-    h1: L("Ingeniería de software", "Software engineering"),
+    h1: L("Desarrollo", "Development"),
   },
   about: {
-    title: L("Sobre José Gutiérrez, fundador de CodeGurex", "About José Gutiérrez, founder of CodeGurex"),
+    title: L("Sobre José Gutiérrez — Full-Stack Developer & Cybersecurity", "About José Gutiérrez — Full-Stack & Cybersecurity"),
     description: L(
-      "Soy José Alejandro Gutiérrez Guerrero, desarrollador de software autodidacta enfocado en seguridad de aplicaciones, APIs y herramientas de código abierto.",
-      "I am José Alejandro Gutiérrez Guerrero, a self-taught software developer focused on application security, APIs and open-source security tools.",
+      "José Alejandro Gutiérrez Guerrero, Full-Stack Developer & Cybersecurity. Desarrollo de software para clientes desde 2022, seguridad de aplicaciones y open source.",
+      "José Alejandro Gutiérrez Guerrero, Full-Stack Developer & Cybersecurity. Building software for clients since 2022, application security and open source.",
     ),
     h1: L("Sobre mí", "About me"),
   },
   contact: {
-    title: L("Contacto para seguridad o desarrollo | CodeGurex", "Contact for security or development | CodeGurex"),
+    title: L("Contacto: desarrollo y ciberseguridad | CodeGurex", "Contact: Development & Cybersecurity | CodeGurex"),
     description: L(
-      "Solicita una revisión de seguridad autorizada o un proyecto de software. El formulario prepara el mensaje en tu dispositivo y no almacena lo que escribes.",
-      "Request an authorized security review or a software project. The form prepares the message on your device and does not store what you type.",
+      "Solicita un proyecto de desarrollo full-stack o una evaluación de seguridad de tu aplicación web o API. El formulario prepara el mensaje en tu dispositivo.",
+      "Request a full-stack development project or a security assessment of your web application or API. The form prepares the message on your device.",
     ),
     h1: L("Contacto", "Contact"),
   },

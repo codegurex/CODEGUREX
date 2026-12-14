@@ -6,7 +6,7 @@ import { L } from "./site.mjs";
 
 export const AUTHOR = {
   name: "José Alejandro Gutiérrez Guerrero",
-  role: L("Desarrollador de software · Seguridad de aplicaciones", "Software developer · Application security"),
+  role: L("Full-Stack Developer & Cybersecurity", "Full-Stack Developer & Cybersecurity"),
 };
 
 export const ARTICLES = [

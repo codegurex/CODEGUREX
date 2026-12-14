@@ -157,7 +157,7 @@ for (const [label, viewport] of viewports) {
   await page.click('button[type="submit"]');
   const opened = await page.evaluate(() => window.__opened[0] || "");
   expect(opened.startsWith("https://wa.me/593963223403?text="), "WhatsApp URL prepared");
-  expect(decodeURIComponent(opened).includes("Seguridad de APIs"), "message includes selected service");
+  expect(decodeURIComponent(opened).includes("Pruebas de seguridad de APIs"), "message includes selected service");
   await context.close();
 }
 await browser.close();

@@ -114,23 +114,24 @@ Todo sigue en `src/content/*.mjs` como objetos `{ es, en }`, que es lo que ya fu
 
 **Dirección:** editorial técnico + documentación de seguridad. La composición se apoya en la tipografía, la retícula y el texto real. Nada de decoración.
 
-### Tokens ("Paper & Ink", revisión de diciembre de 2026)
+### Tokens (revisión de diciembre de 2026: blanco y azul de marca)
 
-El primer diseño 2.0 era oscuro y azul. El dueño lo descartó por genérico y por exceso de texto; se sustituyó por un sistema claro y editorial: papel cálido, tinta negra y un único acento bermellón.
+Historial: el primer diseño 2.0 era oscuro y azul; luego se probó "Paper & Ink" (papel cálido con acento bermellón). El dueño pidió volver al azul del logo y un aspecto de sitio oficial, sobrio, en la línea de GitHub: fondo blanco, grises neutros y un único color de marca.
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--paper` | `#F5F4F0` | Fondo |
-| `--paper-2` | `#ECEAE4` | Avisos, imágenes en carga |
-| `--ink` | `#111110` | Titulares, botones, reglas de sección, cierre y pie |
-| `--text` | `#22211F` | Texto principal |
-| `--muted` | `#5F5C55` | Texto secundario (6:1 sobre `--paper`) |
-| `--line` | `#D9D6CE` | Filetes |
-| `--accent` | `#E3461D` | Solo decorativo: puntos del titular, subrayados, foco, marcadores (3,7:1, nunca texto pequeño) |
-| `--accent-ink` | `#B5330D` | Acento cuando es texto o fondo de botón en hover (5,5:1) |
-| `--ok` / `--warn` | `#1E7A4C` / `#C98A0A` | Puntos de estado (siempre acompañados de texto) |
+| `--paper` | `#FFFFFF` | Fondo |
+| `--paper-2` | `#F6F8FA` | Avisos, botones secundarios, imágenes en carga |
+| `--ink` | `#0D1117` | Titulares, bloque de cierre y pie |
+| `--text` | `#1F2328` | Texto principal |
+| `--muted` | `#59636E` | Texto secundario (6,1:1 sobre blanco) |
+| `--line` | `#D1D9E0` | Bordes y filetes |
+| `--accent` | `#2350F5` | Azul del logo: botones, enlaces, foco, marcadores (5,9:1 sobre blanco) |
+| `--accent-ink` | `#1739BD` | Hover de botones y enlaces |
+| `--accent-light` | `#6E8BFF` | Acento sobre fondo oscuro (6,1:1 sobre `--ink`) |
+| `--ok` / `--warn` / `--err` | `#1A7F37` / `#9A6700` / `#CF222E` | Estados (siempre acompañados de texto) |
 
-Sin sombras, sin degradados, sin esquinas redondeadas. Las capturas de proyectos se muestran en escala de grises y recuperan el color al pasar el cursor (solo en dispositivos con hover).
+Sin sombras ni degradados. Radios pequeños y consistentes: 6 px en botones y campos, 8 px en imágenes y bloques de código, píldora en etiquetas. La cabecera incluye un enlace directo a GitHub en escritorio.
 
 ### Tipografía
 
