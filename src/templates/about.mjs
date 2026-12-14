@@ -23,6 +23,7 @@ import {
   external,
   ROUTES,
   SITE,
+  UI,
   absolute,
 } from "./base.mjs";
 import { serviceRows, methodList } from "./security.mjs";
@@ -46,9 +47,9 @@ export function engineering(lang) {
 ${hero({
   lang,
   trail,
-  kicker: _("Servicio comercial", "Commercial service"),
-  h1: _("Ingeniería de software con seguridad desde la base", "Software engineering, secure from the ground up"),
-  lead: _("Sitios, aplicaciones SaaS y sistemas a medida con permisos en la base de datos y pruebas automatizadas.", "Websites, SaaS applications and custom systems with database-level permissions and automated tests."),
+  kicker: _("Desarrollo de software", "Software development"),
+  h1: _("Desarrollo full-stack de aplicaciones web, SaaS y APIs", "Full-stack development of web apps, SaaS and APIs"),
+  lead: _("Next.js, React, TypeScript, Supabase y PostgreSQL, con Row Level Security, pruebas automatizadas y CI/CD en cada proyecto.", "Next.js, React, TypeScript, Supabase and PostgreSQL, with Row Level Security, automated testing and CI/CD on every project."),
   side: ficha([
     [_("Para quién", "For whom"), _("Negocios y profesionales sin equipo técnico propio", "Businesses and professionals without an in-house tech team")],
     [_("Código", "Code"), _("En un repositorio a nombre del cliente", "In a repository owned by the client")],
@@ -57,7 +58,7 @@ ${hero({
 })}
 <section class="section" aria-labelledby="e-services">
   <div class="wrap">
-    ${secHead("01", "e-services", _("Servicios de ingeniería", "Engineering services"))}
+    ${secHead("01", "e-services", _("Servicios de desarrollo", "Development services"))}
     ${serviceRows("engineering", lang)}
   </div>
 </section>
@@ -96,61 +97,77 @@ export function about(lang) {
   const _ = tr(lang);
   const trail = [[route("about", lang), t(PAGE_SEO.about.h1, lang)]];
   const principles = [
-    [_("Verificable", "Verifiable"), _("Si no puedo demostrarlo, no lo publico.", "If I cannot show it, I do not publish it.")],
-    [_("Seguro por diseño", "Secure by design"), _("Permisos y amenazas antes que la interfaz.", "Permissions and threats before the interface.")],
-    [_("Autorizado", "Authorized"), _("Solo sistemas con permiso escrito del propietario.", "Only systems with the owner's written permission.")],
-    [_("Transparente", "Transparent"), _("El código y los accesos son del cliente.", "Code and access belong to the client.")],
-    [_("Honesto", "Honest"), _("Digo qué no hago y qué estoy aprendiendo.", "I say what I do not do and what I am learning.")],
+    [_("Seguridad por diseño", "Security by design"), _("Modelado de amenazas, permisos y validación antes de la interfaz.", "Threat modeling, permissions and validation before the interface.")],
+    [_("Evidencia verificable", "Verifiable evidence"), _("Código, pruebas y capturas que respaldan cada afirmación.", "Code, tests and screenshots behind every claim.")],
+    [_("Pruebas autorizadas", "Authorized testing"), _("Solo sistemas con autorización escrita del propietario.", "Only systems with the owner's written authorization.")],
+    [_("Propiedad del cliente", "Client ownership"), _("Repositorio, accesos y documentación a nombre del cliente.", "Repository, access and documentation in the client's name.")],
+  ];
+  const stack = [
+    [_("Frontend", "Frontend"), ["Next.js", "React", "TypeScript", "Astro", "Tailwind CSS"]],
+    [_("Backend y datos", "Backend & data"), ["Node.js", "Supabase", "PostgreSQL", "Row Level Security", "Prisma", "Zod"]],
+    [_("Calidad y DevOps", "Quality & DevOps"), ["Vitest", "Playwright", "pgTAP", "GitHub Actions", "Cloudflare", "Vercel"]],
+    [_("Seguridad", "Security"), ["OWASP ASVS", "OWASP WSTG", "API Security Top 10", "LLM Top 10", "STRIDE", "Python"]],
   ];
 
   const body = `
 ${hero({
   lang,
   trail,
-  kicker: _("Sobre mí", "About me"),
+  kicker: esc(UI.role),
   h1: esc(SITE.person),
   lead: _(
-    "Desarrollador de software enfocado en seguridad de aplicaciones. CodeGurex es mi práctica independiente: no es una agencia y no tiene empleados.",
-    "Software developer focused on application security. CodeGurex is my independent practice: not an agency, no employees.",
+    "Desarrollo aplicaciones web, plataformas SaaS y APIs de extremo a extremo, y realizo pruebas de seguridad de aplicaciones basadas en OWASP. Desarrollo software para clientes desde 2022.",
+    "I build web applications, SaaS platforms and APIs end to end, and run OWASP-based application security testing. I have been building software for clients since 2022.",
   ),
   side: ficha([
-    [_("Rol", "Role"), _("Desarrollo de software · Seguridad de aplicaciones", "Software development · Application security")],
-    [_("Software para clientes", "Client software"), _("Desde 2022", "Since 2022")],
-    [_("Formación", "Education"), _("Autodidacta", "Self-taught")],
-    [_("Idiomas", "Languages"), _("Español nativo · Inglés básico", "Native Spanish · Basic English")],
+    [_("Rol", "Role"), esc(UI.role)],
+    [_("Especialidad", "Focus"), _("Seguridad de aplicaciones y APIs", "Application and API security")],
+    [_("Experiencia", "Experience"), _("Software para clientes desde 2022", "Client software since 2022")],
+    [_("Modalidad", "Work mode"), _("Remoto · Proyectos en cualquier país", "Remote · Projects worldwide")],
+    [_("Práctica", "Practice"), _("CodeGurex, práctica profesional independiente", "CodeGurex, independent professional practice")],
   ]),
 })}
 <section class="section" aria-labelledby="a-story">
   <div class="wrap split">
-    <div>${secHead("01", "a-story", _("Qué hago", "What I do"))}</div>
+    <div>${secHead("01", "a-story", _("Perfil", "Profile"))}</div>
     <div class="prose">
       <p class="big">${_(
-        "Construyendo software para negocios entendí que la seguridad no es un servicio aparte, sino una propiedad del sistema. Por eso hoy reviso aplicaciones y APIs, y publico como código abierto las herramientas que escribo para aprender.",
-        "Building software for businesses taught me that security is not a separate service but a property of the system. So today I review applications and APIs, and publish the tools I write to learn as open source.",
+        "Trabajo en todo el ciclo: arquitectura, base de datos, backend, interfaz, despliegue y pruebas de seguridad. Esa visión completa es la que aplico al auditar aplicaciones de terceros.",
+        "I work across the whole lifecycle: architecture, database, backend, interface, deployment and security testing. That end-to-end view is what I bring to auditing other teams' applications.",
+      )}</p>
+      <p>${_(
+        "Proyectos recientes: PREZ (SaaS de entrenamiento con Next.js, Supabase y Row Level Security), un CRM comercial a medida, BARBUS y CostFlow. Publico herramientas de seguridad open source en GitHub.",
+        "Recent projects: PREZ (a training SaaS built with Next.js, Supabase and Row Level Security), a custom sales CRM, BARBUS and CostFlow. I publish open-source security tools on GitHub.",
       )}</p>
     </div>
   </div>
 </section>
+<section class="section" aria-labelledby="a-stack">
+  <div class="wrap">
+    ${secHead("02", "a-stack", _("Stack técnico", "Tech stack"))}
+    <div class="grid-4 spec-grid">${stack.map(([h, items]) => `<div><h3 class="mono">${h}</h3><ul class="tags">${items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div>
+  </div>
+</section>
 <section class="section" aria-labelledby="a-principles">
   <div class="wrap">
-    ${secHead("02", "a-principles", _("Cómo trabajo", "How I work"))}
-    <ul class="grid-5 cells">${principles.map(([h, p]) => `<li><h3>${h}</h3><p>${p}</p></li>`).join("")}</ul>
+    ${secHead("03", "a-principles", _("Principios de trabajo", "Working principles"))}
+    <ul class="grid-4 cells">${principles.map(([h, p]) => `<li><h3>${h}</h3><p>${p}</p></li>`).join("")}</ul>
   </div>
 </section>
 <section class="section" aria-labelledby="a-learning">
   <div class="wrap split">
-    <div>${secHead("03", "a-learning", _("Lo que estoy estudiando", "What I am studying"))}
-      <p class="muted"><small>${_("Estudios en curso; ninguno se presenta como certificación obtenida.", "Ongoing studies; none is presented as a certification held.")}</small></p>
+    <div>${secHead("04", "a-learning", _("Formación en curso", "Ongoing training"))}
+      <p class="muted"><small>${_("Preparación en curso; no se presentan como certificaciones obtenidas.", "In progress; not presented as certifications held.")}</small></p>
     </div>
     <ul class="tags">${LEARNING.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>
   </div>
 </section>
 <section class="section" aria-labelledby="a-links">
   <div class="wrap split">
-    <div>${secHead("04", "a-links", _("Dónde encontrarme", "Where to find me"))}</div>
+    <div>${secHead("05", "a-links", _("Perfiles y contacto", "Profiles and contact"))}</div>
     ${ficha([
       ["GitHub", external(SITE.github, "github.com/gurexdev")],
-      ["LinkedIn", external(SITE.linkedin, "linkedin.com/in/codegurex")],
+      ["LinkedIn", external(SITE.linkedin, "linkedin.com/in/gurexdev")],
       [_("Correo", "Email"), `<a href="mailto:${SITE.email}">${SITE.email}</a>`],
     ])}
   </div>

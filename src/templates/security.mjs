@@ -60,11 +60,11 @@ export function cybersecurity(lang) {
 ${hero({
   lang,
   trail,
-  kicker: _("Especialización principal", "Main specialization"),
+  kicker: _("Ciberseguridad", "Cybersecurity"),
   h1: t(PAGE_SEO.cybersecurity.h1, lang),
   lead: _(
-    "Revisiones autorizadas con alcance escrito, evidencia reproducible y un informe que tu equipo puede convertir en correcciones.",
-    "Authorized reviews with a written scope, reproducible evidence and a report your team can turn into fixes.",
+    "Evaluaciones autorizadas con alcance escrito, hallazgos reproducibles clasificados por riesgo y un plan de remediación priorizado.",
+    "Authorized assessments with a written scope, reproducible findings rated by risk and a prioritized remediation plan.",
   ),
   side: ficha([
     [_("Referencias", "References"), "OWASP ASVS · WSTG · API Top 10 · LLM Top 10"],
@@ -121,7 +121,7 @@ export function servicesIndex(lang) {
 ${hero({
   lang,
   trail,
-  h1: _("Servicios de seguridad e ingeniería", "Security and engineering services"),
+  h1: _("Servicios de desarrollo y ciberseguridad", "Development and cybersecurity services"),
   lead: _("Cada servicio con alcance, entregables y limitaciones por escrito.", "Every service with a written scope, deliverables and limitations."),
 })}
 <section class="section" aria-labelledby="sec-security">

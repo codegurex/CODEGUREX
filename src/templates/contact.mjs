@@ -16,9 +16,9 @@ export function contact(lang) {
 ${hero({
   lang,
   trail,
-  kicker: _("Contacto", "Contact"),
-  h1: _("Cuéntame qué necesitas revisar o construir", "Tell me what you need reviewed or built"),
-  lead: _("No necesitas un alcance perfecto. Describe el contexto y te respondo con un siguiente paso.", "You do not need a perfect scope. Describe the context and I will reply with a next step."),
+  kicker: esc(UI.role),
+  h1: _("Solicita un proyecto o una evaluación de seguridad", "Request a project or a security assessment"),
+  lead: _("Describe el sistema o el proyecto. Respondo personalmente con una propuesta de alcance y los siguientes pasos.", "Describe the system or project. I reply personally with a proposed scope and next steps."),
   side: ficha([
     [_("Modalidad", "Mode"), _("Remoto", "Remote")],
     [_("Respuesta", "Reply"), _("Personal, por el canal que elijas", "Personal, through the channel you choose")],
@@ -93,7 +93,7 @@ ${hero({
         [_("Correo", "Email"), `<a href="mailto:${SITE.email}">${SITE.email}</a>`],
         ["WhatsApp", external(SITE.whatsapp, _("Escribir por WhatsApp", "Message on WhatsApp"))],
         ["GitHub", external(SITE.github, "gurexdev")],
-        ["LinkedIn", external(SITE.linkedin, "codegurex")],
+        ["LinkedIn", external(SITE.linkedin, "gurexdev")],
       ])}
       ${notice(_("No envíes contraseñas, tokens, llaves privadas ni datos de pacientes o clientes en el primer mensaje.", "Do not send passwords, tokens, private keys or patient/customer data in the first message."), "warn")}
       <ol class="steps-mini mono">

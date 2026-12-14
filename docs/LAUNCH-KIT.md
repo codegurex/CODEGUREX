@@ -55,7 +55,7 @@ Usa **exactamente** el mismo nombre, web y teléfono en todos (consistencia NAP)
 
 - **Nombre:** CodeGurex
 - **Web:** https://codegurex.com
-- **Correo:** contacto@codegurex.com
+- **Correo:** gurex-gurex@outlook.com
 - **WhatsApp:** +593 96 322 3403
 
 ### Textos para copiar

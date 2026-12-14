@@ -51,8 +51,8 @@ export function researchIndex(lang) {
 ${hero({
   lang,
   trail,
-  kicker: _("Notas técnicas", "Technical notes"),
-  h1: _("Investigación en seguridad y software", "Security and software research"),
+  kicker: _("Artículos técnicos", "Technical articles"),
+  h1: _("Artículos de ciberseguridad y desarrollo de software", "Cybersecurity and software development articles"),
   lead: _("Notas técnicas escritas desde proyectos reales.", "Technical notes written from real projects."),
 })}
 <section class="section" aria-labelledby="r-list">

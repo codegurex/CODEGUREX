@@ -31,13 +31,13 @@ export function home(lang) {
   const _ = tr(lang);
   const featured = ["brisel", "prez", "adulam", "barbus"].map((id) => WORK.find((w) => w.id === id));
   const latest = [...ARTICLES].sort((a, b) => b.published.localeCompare(a.published)).slice(0, 3);
-  const line = (text) => `<span>${esc(text.replace(/\.$/, ""))}<i>.</i></span>`;
+  const [h1a, h1b] = UI.headline[lang];
 
   // The three lines of the headline map to the three areas of work.
   const areas = [
-    ["engineering", _("Ingeniería", "Engineering"), _("Sitios, SaaS y sistemas a medida", "Websites, SaaS and custom systems")],
-    ["cybersecurity", _("Ciberseguridad", "Cybersecurity"), _("Pruebas de seguridad web y APIs", "Web and API security testing")],
-    ["openSource", "Open Source", _("Herramientas propias en GitHub", "My own tools on GitHub")],
+    ["engineering", _("Desarrollo full-stack", "Full-stack development"), "Next.js · React · TypeScript · Supabase · PostgreSQL"],
+    ["cybersecurity", _("Ciberseguridad", "Cybersecurity"), "AppSec · API Security · OWASP ASVS · WSTG"],
+    ["openSource", "Open Source", _("Herramientas de seguridad en Python", "Security tools in Python")],
   ];
 
   const serviceList = (track) =>
@@ -48,16 +48,16 @@ export function home(lang) {
   const body = `
 <section class="home-hero" aria-labelledby="home-title">
   <div class="wrap">
-    <p class="kicker mono">José Gutiérrez — CodeGurex</p>
-    <h1 id="home-title" class="display">${UI.concept[lang].map(line).join(" ")}</h1>
+    <p class="kicker mono">José Alejandro Gutiérrez · ${esc(UI.role)}</p>
+    <h1 id="home-title" class="display"><span>${esc(h1a)}</span> <span>${esc(h1b.replace(/\.$/, ""))}<i>.</i></span></h1>
     <div class="home-hero-foot">
       <p class="lead">${_(
-        "Pruebas de seguridad para aplicaciones web y APIs, herramientas open source y software construido seguro desde la base.",
-        "Security testing for web applications and APIs, open-source tools and software built secure from the ground up.",
+        "Diseño y desarrollo aplicaciones web, plataformas SaaS y APIs, y realizo pruebas de seguridad autorizadas basadas en OWASP.",
+        "I design and build web applications, SaaS platforms and APIs, and run authorized security testing based on OWASP.",
       )}</p>
       <div class="actions">
-        <a class="btn" href="${route("contact", lang)}?track=security">${_("Solicitar una revisión", "Request a review")}</a>
-        <a class="btn btn-line" href="${route("projects", lang)}">${_("Ver proyectos", "See projects")}</a>
+        <a class="btn" href="${route("contact", lang)}">${_("Contactar", "Get in touch")}</a>
+        <a class="btn btn-line" href="${route("projects", lang)}">${_("Ver portafolio", "View portfolio")}</a>
       </div>
     </div>
     <nav class="areas" aria-label="${_("Áreas de trabajo", "Areas of work")}">
@@ -70,7 +70,7 @@ export function home(lang) {
 
 <section class="section" aria-labelledby="h-work">
   <div class="wrap">
-    <div class="sec-bar"><h2 id="h-work">${_("Trabajo seleccionado", "Selected work")}</h2><a class="mono" href="${route("projects", lang)}">${_(`Los ${WORK.length} proyectos`, `All ${WORK.length} projects`)} →</a></div>
+    <div class="sec-bar"><h2 id="h-work">${_("Proyectos destacados", "Featured projects")}</h2><a class="mono" href="${route("projects", lang)}">${_(`Los ${WORK.length} proyectos`, `All ${WORK.length} projects`)} →</a></div>
     <ol class="work-grid">${featured
       .map(
         (w) => `<li><a class="work" href="${projectPath(w, lang)}">
@@ -87,7 +87,7 @@ export function home(lang) {
     <div class="sec-bar"><h2 id="h-services">${_("Servicios", "Services")}</h2><a class="mono" href="${route("services", lang)}">${_("Todos los servicios", "All services")} →</a></div>
     <div class="two-col">
       <div><h3 class="mono">${_("Ciberseguridad", "Cybersecurity")}</h3>${serviceList("security")}</div>
-      <div><h3 class="mono">${_("Ingeniería de software", "Software engineering")}</h3>${serviceList("engineering")}</div>
+      <div><h3 class="mono">${_("Desarrollo full-stack", "Full-stack development")}</h3>${serviceList("engineering")}</div>
     </div>
   </div>
 </section>
@@ -103,7 +103,7 @@ export function home(lang) {
 
 <section class="section" aria-labelledby="h-research">
   <div class="wrap">
-    <div class="sec-bar"><h2 id="h-research">${_("Investigación", "Research")}</h2><a class="mono" href="${route("research", lang)}">${_("Todos los artículos", "All articles")} →</a></div>
+    <div class="sec-bar"><h2 id="h-research">${_("Artículos técnicos", "Technical articles")}</h2><a class="mono" href="${route("research", lang)}">${_("Todos los artículos", "All articles")} →</a></div>
     <ol class="index-list">${latest
       .map((a) => `<li><a href="${articlePath(a, lang)}"><time class="mono" datetime="${a.published}">${dateLabel(a.published, lang)}</time><strong>${t(a.h1, lang)}</strong><span class="mono">${t(a.topic, lang)}</span></a></li>`)
       .join("")}</ol>

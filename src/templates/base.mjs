@@ -1,6 +1,6 @@
 import { SITE, ROUTES, NAV, UI, STATUS, STATUS_TONE, LOCALE } from "../content/site.mjs";
 
-export const ASSET_VERSION = "8";
+export const ASSET_VERSION = "9";
 
 /* ---------- Helpers ---------- */
 export const esc = (value) =>
@@ -66,7 +66,7 @@ function markPath() {
     .join("");
 }
 export const MARK_PATH = markPath();
-export const BRAND_INK = "#111110";
+export const BRAND_BLUE = "#2350F5";
 export const mark = (fill = "currentColor") =>
   `<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="${fill}" d="${MARK_PATH}"/></svg>`;
 
@@ -74,6 +74,8 @@ const brand = (lang) =>
   `<a class="brand" href="${route("home", lang)}" aria-label="CodeGurex — ${t(UI.home, lang)}">${mark()}<span>CodeGurex</span></a>`;
 
 /* ---------- Header ---------- */
+const GITHUB_PATH =
+  "M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z";
 function header(lang, current, alternate) {
   const item = ([key, label]) =>
     `<li><a href="${route(key, lang)}"${current === key ? ' aria-current="page"' : ""}>${t(label, lang)}</a></li>`;
@@ -82,6 +84,7 @@ function header(lang, current, alternate) {
     ${brand(lang)}
     <nav class="primary-nav" aria-label="${t(UI.mainNav, lang)}"><ul>${NAV.map(item).join("")}</ul></nav>
     <div class="header-actions">
+      ${external(SITE.github, `<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="${GITHUB_PATH}"/></svg>GitHub`, "header-gh")}
       <a class="lang-link mono" href="${alternate}" hreflang="${other(lang)}" lang="${other(lang)}" aria-label="${t(UI.langLabel, lang)}">${t(UI.langShort, lang)}</a>
       <a class="btn btn-small header-cta" href="${route("contact", lang)}"${current === "contact" ? ' aria-current="page"' : ""}>${t(UI.contact, lang)}</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" data-open-label="${t(UI.menuOpen, lang)}" data-close-label="${t(UI.menuClose, lang)}" aria-label="${t(UI.menuOpen, lang)}"><i></i><span>${t(UI.menu, lang)}</span></button>
@@ -130,8 +133,8 @@ export const CSP =
   "default-src 'self'; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; style-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests";
 
 const OG_ALT = {
-  es: "CodeGurex — Seguridad de aplicaciones, ingeniería de software y open source, por José Alejandro Gutiérrez Guerrero",
-  en: "CodeGurex — Application security, software engineering and open source, by José Alejandro Gutiérrez Guerrero",
+  es: "José Alejandro Gutiérrez Guerrero — Full-Stack Developer & Cybersecurity · CodeGurex",
+  en: "José Alejandro Gutiérrez Guerrero — Full-Stack Developer & Cybersecurity · CodeGurex",
 };
 
 /** Split any paragraph longer than ~45 words at sentence boundaries (readability guardrail). */
@@ -185,7 +188,7 @@ export function page({ lang, paths, current, title, description, body, schema = 
 <meta name="robots" content="${robots}">
 <meta name="author" content="${esc(SITE.person)}">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#F5F4F0">
+<meta name="theme-color" content="#FFFFFF">
 ${canonical ? `<link rel="canonical" href="${absolute(self)}">
 <link rel="alternate" hreflang="es" href="${absolute(paths.es)}">
 <link rel="alternate" hreflang="en" href="${absolute(paths.en)}">
@@ -245,14 +248,16 @@ export function personSchema(lang) {
     name: SITE.person,
     alternateName: SITE.personShort,
     url: absolute(route("about", lang)),
-    jobTitle: lang === "es" ? "Desarrollador de software · Seguridad de aplicaciones" : "Software developer · Application security",
+    jobTitle: UI.role,
     description: tx(UI.footerAbout, lang),
     email: `mailto:${SITE.email}`,
     image: `${SITE.origin}/favicon-512.png`,
     knowsAbout: [
+      "Full-stack development",
       "Application security",
       "API security",
       "Web application security testing",
+      "Penetration testing",
       "OWASP Top 10",
       "OWASP ASVS",
       "Row Level Security",
@@ -380,9 +385,9 @@ export function closing(lang, { track = "", service = "" } = {}) {
   const q = (tk, sv) => `${route("contact", lang)}${tk ? `?track=${tk}${sv ? `&amp;service=${sv}` : ""}` : ""}`;
   return `<section class="closing" aria-labelledby="closing-title">
   <div class="wrap">
-    <h2 id="closing-title">${_("¿Algo que revisar o construir?", "Something to review or build?")}</h2>
+    <h2 id="closing-title">${_("¿Necesitas desarrollar o asegurar una aplicación?", "Need an application built or secured?")}</h2>
     <div class="closing-actions">
-      <a class="btn btn-invert" href="${q(track || "security", service)}">${track === "engineering" ? _("Proponer un proyecto", "Propose a project") : _("Solicitar una revisión", "Request a review")}</a>
+      <a class="btn btn-invert" href="${q(track || "security", service)}">${track === "engineering" ? _("Iniciar un proyecto", "Start a project") : _("Solicitar evaluación de seguridad", "Request a security assessment")}</a>
       <a class="closing-mail" href="mailto:${SITE.email}">${SITE.email}</a>
     </div>
   </div>

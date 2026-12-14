@@ -54,9 +54,9 @@ export function projectsIndex(lang) {
 ${hero({
   lang,
   trail,
-  kicker: _("Trabajo verificable", "Verifiable work"),
-  h1: _("Proyectos de software, SaaS y seguridad", "Software, SaaS and security projects"),
-  lead: _("Sistemas reales, con su estado y la evidencia que los respalda.", "Real systems, with their status and the evidence behind them."),
+  kicker: _("Portafolio", "Portfolio"),
+  h1: _("Proyectos de desarrollo web, SaaS y seguridad", "Web development, SaaS and security projects"),
+  lead: _("Aplicaciones en producción y en desarrollo, con su stack, mi rol y la evidencia de cada una.", "Applications in production and in development, with the stack, my role and the evidence for each."),
 })}
 <section class="section" aria-labelledby="p-all">
   <div class="wrap">

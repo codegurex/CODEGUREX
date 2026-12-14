@@ -6,7 +6,7 @@
 
 **Desarrollo tecnología. Investigo seguridad. Construyo herramientas.**
 
-[codegurex.com](https://codegurex.com/) · [contacto@codegurex.com](mailto:contacto@codegurex.com)
+[codegurex.com](https://codegurex.com/) · [gurex-gurex@outlook.com](mailto:gurex-gurex@outlook.com)
 
 </div>
 

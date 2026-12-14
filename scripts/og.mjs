@@ -12,28 +12,30 @@ const font = (f) => readFile(fileURLToPath(new URL(`../src/assets/fonts/${f}`, i
 const [archivo, mono] = await Promise.all([font("archivo.woff2"), font("jetbrains-mono.woff2")]);
 
 const copy = {
-  es: [["Desarrollo tecnología", "Investigo seguridad", "Construyo herramientas"], "Seguridad de aplicaciones · Ingeniería · Open source"],
-  en: [["I build technology", "I research security", "I create tools"], "Application security · Engineering · Open source"],
+  es: [["Desarrollo full-stack", "y ciberseguridad"], "Aplicaciones web · SaaS · APIs · OWASP"],
+  en: [["Full-stack development", "and cybersecurity"], "Web apps · SaaS · APIs · OWASP"],
 };
 
-// "Paper & Ink": warm paper, black ink, one vermilion accent (same tokens as site.css).
+// Same tokens as site.css: white, ink #0D1117, muted #59636E and the logo blue #2350F5.
 const html = (lang) => `<!doctype html><html><head><style>
 @font-face{font-family:A;src:url(data:font/woff2;base64,${archivo}) format("woff2");font-weight:100 900;font-stretch:62% 125%}
 @font-face{font-family:M;src:url(data:font/woff2;base64,${mono}) format("woff2");font-weight:100 800}
 *{margin:0;box-sizing:border-box}
-body{width:1200px;height:630px;background:#F5F4F0;color:#111110;font-family:A;position:relative;overflow:hidden}
-.frame{position:absolute;inset:52px 64px;display:flex;flex-direction:column;justify-content:space-between}
-.top{display:flex;justify-content:space-between;align-items:center;font-family:M;font-size:17px;letter-spacing:.06em;color:#5F5C55;text-transform:uppercase}
-.brand{display:flex;align-items:center;gap:14px;font-family:A;letter-spacing:-.02em;text-transform:none;font-weight:700;font-stretch:112%;font-size:30px;color:#111110}
-h1{font-size:86px;font-weight:650;letter-spacing:-.055em;line-height:.95}
+body{width:1200px;height:630px;background:#FFFFFF;color:#0D1117;font-family:A;position:relative;overflow:hidden;border-top:10px solid #2350F5}
+.frame{position:absolute;inset:48px 64px 52px;display:flex;flex-direction:column;justify-content:space-between}
+.top{display:flex;justify-content:space-between;align-items:center;font-family:M;font-size:17px;letter-spacing:.04em;color:#59636E}
+.brand{display:flex;align-items:center;gap:14px;font-family:A;letter-spacing:-.02em;font-weight:700;font-stretch:112%;font-size:30px;color:#0D1117}
+.role{font-family:M;font-size:20px;letter-spacing:.04em;text-transform:uppercase;color:#2350F5;margin-bottom:22px}
+h1{font-size:92px;font-weight:650;letter-spacing:-.045em;line-height:1}
 h1 span{display:block}
-h1 i{color:#E3461D;font-style:normal}
-.foot{font-family:M;font-size:17px;letter-spacing:.06em;text-transform:uppercase;color:#5F5C55;display:flex;justify-content:space-between;border-top:2px solid #111110;padding-top:20px}
-.foot b{color:#111110;font-weight:500}
+h1 span+span{color:#59636E}
+h1 i{color:#2350F5;font-style:normal}
+.foot{font-family:M;font-size:17px;letter-spacing:.04em;text-transform:uppercase;color:#59636E;display:flex;justify-content:space-between;border-top:1px solid #D1D9E0;padding-top:20px}
+.foot b{color:#0D1117;font-weight:500}
 </style></head><body><div class="frame">
-<div class="top"><div class="brand"><svg width="36" height="36" viewBox="0 0 100 100"><path fill="#111110" d="${MARK_PATH}"/></svg>CodeGurex</div><span>codegurex.com</span></div>
-<h1>${copy[lang][0].map((l) => `<span>${l}<i>.</i></span>`).join("")}</h1>
-<div class="foot"><b>José Gutiérrez</b><span>${copy[lang][1]}</span></div>
+<div class="top"><div class="brand"><svg width="36" height="36" viewBox="0 0 100 100"><path fill="#2350F5" d="${MARK_PATH}"/></svg>CodeGurex</div><span>codegurex.com</span></div>
+<div><p class="role">Full-Stack Developer &amp; Cybersecurity</p><h1><span>${copy[lang][0][0]}</span><span>${copy[lang][0][1]}<i>.</i></span></h1></div>
+<div class="foot"><b>José Alejandro Gutiérrez</b><span>${copy[lang][1]}</span></div>
 </div></body></html>`;
 
 const browser = await chromium.launch();

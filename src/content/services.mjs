@@ -5,15 +5,15 @@ export const TRACKS = {
   security: {
     name: L("Ciberseguridad", "Cybersecurity"),
     summary: L(
-      "Revisiones de seguridad autorizadas, con alcance escrito, evidencia verificable y un plan de corrección que un equipo pequeño pueda ejecutar.",
-      "Authorized security reviews with a written scope, verifiable evidence and a remediation plan a small team can actually carry out.",
+      "Pruebas de seguridad autorizadas para aplicaciones web, APIs e infraestructura cloud, basadas en OWASP ASVS y WSTG, con hallazgos reproducibles y un plan de remediación priorizado.",
+      "Authorized security testing for web applications, APIs and cloud infrastructure, based on OWASP ASVS and WSTG, with reproducible findings and a prioritized remediation plan.",
     ),
   },
   engineering: {
     name: L("Ingeniería de software", "Software engineering"),
     summary: L(
-      "Sitios, aplicaciones y sistemas a medida construidos con la misma disciplina que aplico en seguridad: autorización en la base de datos, pruebas automatizadas y código a nombre del cliente.",
-      "Websites, applications and custom systems built with the same discipline I apply to security: authorization in the database, automated tests and code owned by the client.",
+      "Desarrollo full-stack de aplicaciones web, plataformas SaaS y APIs con Next.js, TypeScript, Supabase y PostgreSQL: autorización a nivel de base de datos, pruebas automatizadas y CI/CD.",
+      "Full-stack development of web applications, SaaS platforms and APIs with Next.js, TypeScript, Supabase and PostgreSQL: database-level authorization, automated testing and CI/CD.",
     ),
   },
 };
@@ -43,7 +43,7 @@ export const SERVICES = [
     id: "application-security",
     track: "security",
     slug: "application-security",
-    name: L("Seguridad de aplicaciones web", "Web application security"),
+    name: L("Pruebas de seguridad de aplicaciones web", "Web application security testing"),
     short: L(
       "Revisión autorizada de autenticación, sesiones, control de acceso, manejo de datos y configuración de una aplicación web.",
       "Authorized review of a web application's authentication, sessions, access control, data handling and configuration.",
@@ -87,7 +87,7 @@ export const SERVICES = [
     id: "api-security",
     track: "security",
     slug: "api-security",
-    name: L("Seguridad de APIs", "API security"),
+    name: L("Pruebas de seguridad de APIs", "API security testing"),
     short: L(
       "Identidad, autorización por objeto, exposición de datos y abuso de lógica en APIs REST y backends como Supabase.",
       "Identity, object-level authorization, data exposure and logic abuse in REST APIs and backends such as Supabase.",
@@ -128,7 +128,7 @@ export const SERVICES = [
     id: "infrastructure-security",
     track: "security",
     slug: "infrastructure-security",
-    name: L("Seguridad de infraestructura web", "Web infrastructure security"),
+    name: L("Seguridad de infraestructura web y cloud", "Web and cloud infrastructure security"),
     short: L(
       "Servidores Linux, configuración del borde (Cloudflare), TLS, servicios expuestos, secretos y respaldos de sitios y aplicaciones web.",
       "Linux servers, edge configuration (Cloudflare), TLS, exposed services, secrets and backups for websites and web applications.",
@@ -169,7 +169,7 @@ export const SERVICES = [
     id: "ai-application-security",
     track: "security",
     slug: "ai-application-security",
-    name: L("Seguridad de funciones con IA", "Security of AI features"),
+    name: L("Seguridad de aplicaciones con IA y LLM", "AI and LLM application security"),
     short: L(
       "Revisión de las funciones con modelos de lenguaje dentro de una aplicación: prompts, contexto, herramientas, permisos y salidas.",
       "Review of the language-model features inside an application: prompts, context, tools, permissions and outputs.",
@@ -210,7 +210,7 @@ export const SERVICES = [
     id: "websites",
     track: "engineering",
     slug: "websites",
-    name: L("Sitios web profesionales", "Professional websites"),
+    name: L("Desarrollo de sitios web", "Website development"),
     short: L(
       "Sitios corporativos y de negocio rápidos, accesibles, bilingües si hace falta y con cabeceras de seguridad desde el primer día.",
       "Fast, accessible business websites, bilingual when needed, with security headers from day one.",
@@ -243,7 +243,7 @@ export const SERVICES = [
     id: "web-applications",
     track: "engineering",
     slug: "web-applications",
-    name: L("Aplicaciones web y SaaS", "Web applications and SaaS"),
+    name: L("Desarrollo de aplicaciones web y SaaS", "Web application and SaaS development"),
     short: L(
       "Aplicaciones con cuentas de usuario, paneles y productos por suscripción donde cada cliente ve solo sus datos.",
       "Applications with user accounts, dashboards and subscription products where each customer sees only their own data.",
@@ -273,7 +273,7 @@ export const SERVICES = [
     id: "custom-systems",
     track: "engineering",
     slug: "custom-systems",
-    name: L("Sistemas a medida", "Custom systems"),
+    name: L("Desarrollo de software a medida", "Custom software development"),
     short: L(
       "CRM, inventario, caja, documentos y reportes adaptados a cómo trabaja tu negocio, en lugar de hojas de cálculo y chats.",
       "CRM, inventory, cash, documents and reports shaped around how your business works, instead of spreadsheets and chats.",
@@ -299,7 +299,7 @@ export const SERVICES = [
     id: "apis-integrations",
     track: "engineering",
     slug: "apis-integrations",
-    name: L("APIs e integraciones", "APIs and integrations"),
+    name: L("Desarrollo de APIs e integraciones", "API development and integrations"),
     short: L(
       "Conexión entre tu software y servicios externos —mensajería, pagos, datos— con validación y permisos mínimos.",
       "Connections between your software and external services —messaging, payments, data— with validation and least privilege.",
@@ -324,7 +324,7 @@ export const SERVICES = [
     id: "automation",
     track: "engineering",
     slug: "automation",
-    name: L("Automatización", "Automation"),
+    name: L("Automatización de procesos", "Business process automation"),
     short: L(
       "Tareas repetitivas convertidas en procesos automáticos, empezando por un piloto pequeño y medible.",
       "Repetitive tasks turned into automatic processes, starting with a small, measurable pilot.",
