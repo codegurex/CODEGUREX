@@ -37,10 +37,9 @@ const projectCard = (w, lang, i) => {
   <a class="project" href="${projectPath(w, lang)}">
     ${img ? `<span class="project-img">${picture(img[0], tx(img[1], lang), { sizes: "(min-width: 1024px) 40vw, 100vw" })}</span>` : ""}
     <span class="project-body">
-      <span class="project-meta mono"><span>${pad(i)} · ${t(PROJECT_CATEGORIES[w.category], lang)}</span>${statusTag(w.status, lang)}</span>
       <strong class="row-title">${esc(tx(w.name, lang))}</strong>
-      <span class="row-text">${t(w.summary, lang)}</span>
-      <span class="mono muted">${t(w.kind, lang)}</span>
+      <span class="row-text">${t(w.kind, lang)}</span>
+      <span class="project-meta mono"><span>${pad(i)} · ${t(PROJECT_CATEGORIES[w.category], lang)}</span>${statusTag(w.status, lang)}</span>
     </span>
   </a>
 </li>`;
@@ -55,12 +54,9 @@ export function projectsIndex(lang) {
 ${hero({
   lang,
   trail,
-  kicker: _("03 · Trabajo verificable", "03 · Verifiable work"),
+  kicker: _("Trabajo verificable", "Verifiable work"),
   h1: _("Proyectos de software, SaaS y seguridad", "Software, SaaS and security projects"),
-  lead: _(
-    "Sistemas que construí, con su estado real y la evidencia que los respalda. Cada proyecto indica si está en producción, publicado, en desarrollo o si es una demo.",
-    "Systems I built, with their real status and the evidence behind them. Each project states whether it is in production, published, in development or a demo.",
-  ),
+  lead: _("Sistemas reales, con su estado y la evidencia que los respalda.", "Real systems, with their status and the evidence behind them."),
 })}
 <section class="section" aria-labelledby="p-all">
   <div class="wrap">
@@ -73,14 +69,14 @@ ${hero({
     <ol class="projects" data-catalog>${WORK.map((w, i) => projectCard(w, lang, i)).join("")}</ol>
   </div>
 </section>
-<section class="section band" aria-labelledby="p-other">
+${INDEX_ONLY.length ? `<section class="section" aria-labelledby="p-other">
   <div class="wrap">
     ${secHead("02", "p-other", _("Otros proyectos sin caso publicado", "Other projects without a published case"))}
     <ul class="plain-rows">${INDEX_ONLY.map(
       (p) => `<li><strong>${esc(p.name)}</strong><span>${t(p.kind, lang)}</span><span class="mono muted">${esc(p.stack)} · ${statusTag(p.status, lang)}</span><span class="muted">${t(p.note, lang)}${p.link ? ` · ${external(p.link, "GitHub")}` : ""}</span></li>`,
     ).join("")}</ul>
   </div>
-</section>
+</section>` : ""}
 ${closing(lang)}`;
   return page({
     lang,
@@ -123,24 +119,9 @@ ${hero({
     [_("Tipo", "Type"), t(w.kind, lang)],
     [_("Año", "Year"), esc(w.year)],
     [_("Mi papel", "My role"), t(w.contribution, lang)],
-    [_("Base de evidencia", "Evidence basis"), t(w.basis, lang)],
   ]),
 })}
 ${w.images.length ? `<section class="section shots" aria-label="${_("Capturas", "Screenshots")}"><div class="wrap">${figure(w.images[0], 0)}</div></section>` : ""}
-<section class="section" aria-labelledby="c-context">
-  <div class="wrap split">
-    <div>${secHead(num(), "c-context", _("Contexto y reto", "Context and challenge"))}<div class="prose">${paras(w.context, lang)}${paras(w.challenge, lang)}</div></div>
-    <div>${secHead(num(), "c-solution", _("Solución", "Solution"))}<div class="prose">${paras(w.solution, lang)}</div></div>
-  </div>
-</section>
-<section class="section band" aria-labelledby="c-arch">
-  <div class="wrap">
-    ${secHead(num(), "c-arch", _("Arquitectura", "Architecture"))}
-    <ol class="layers">${w.architecture
-      .map(([layer, items], i) => `<li><span class="mono">L${i + 1}</span><h3>${t(layer, lang)}</h3><ul>${items.map((x) => `<li>${t(x, lang)}</li>`).join("")}</ul></li>`)
-      .join("")}</ol>
-  </div>
-</section>
 <section class="section" aria-labelledby="c-features">
   <div class="wrap split">
     <div>${secHead(num(), "c-features", _("Funciones", "Features"))}${bullets(w.features, lang, "list checks")}</div>
@@ -152,10 +133,26 @@ ${w.images.length ? `<section class="section shots" aria-label="${_("Capturas", 
   </div>
 </section>
 ${w.images[1] ? `<section class="section shots" aria-label="${_("Más capturas", "More screenshots")}"><div class="wrap">${figure(w.images[1], 1)}</div></section>` : ""}
-<section class="section band" aria-labelledby="c-results">
-  <div class="wrap split">
-    <div>${secHead(num(), "c-results", _("Resultados verificables", "Verifiable results"))}${bullets(w.results, lang, "list checks")}${w.pending ? notice(t(w.pending, lang), "warn") : ""}</div>
-    <div>${secHead(num(), "c-evidence", _("Evidencia", "Evidence"))}${ficha(w.evidence.map(([a, b]) => [t(a, lang), t(b, lang)]))}${w.code ? codeBlock(w.code, t(w.codeCaption, lang)) : ""}</div>
+<section class="section" aria-labelledby="c-case">
+  <div class="wrap">
+    ${secHead(num(), "c-case", _("El caso completo", "The full case"))}
+    <details class="case">
+      <summary>${_("Contexto, solución, arquitectura, resultados y evidencia", "Context, solution, architecture, results and evidence")}</summary>
+      <div class="case-body">
+        <div class="split">
+          <div><h3>${_("Contexto y reto", "Context and challenge")}</h3><div class="prose">${paras(w.context, lang)}${paras(w.challenge, lang)}</div></div>
+          <div><h3>${_("Solución", "Solution")}</h3><div class="prose">${paras(w.solution, lang)}</div></div>
+        </div>
+        <h3>${_("Arquitectura", "Architecture")}</h3>
+        <ol class="layers">${w.architecture
+          .map(([layer, items], i) => `<li><span class="mono">L${i + 1}</span><h4>${t(layer, lang)}</h4><ul>${items.map((x) => `<li>${t(x, lang)}</li>`).join("")}</ul></li>`)
+          .join("")}</ol>
+        <div class="split">
+          <div><h3>${_("Resultados verificables", "Verifiable results")}</h3>${bullets(w.results, lang, "list checks")}${w.pending ? notice(t(w.pending, lang), "warn") : ""}</div>
+          <div><h3>${_("Evidencia", "Evidence")}</h3>${ficha(w.evidence.map(([a, b]) => [t(a, lang), t(b, lang)]))}${w.code ? codeBlock(w.code, t(w.codeCaption, lang)) : ""}</div>
+        </div>
+      </div>
+    </details>
   </div>
 </section>
 ${services.length ? `<section class="section" aria-labelledby="c-services"><div class="wrap">${secHead(num(), "c-services", _("Servicios relacionados", "Related services"))}<ol class="rows">${services

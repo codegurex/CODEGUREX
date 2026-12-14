@@ -9,14 +9,14 @@ import { SERVICES } from "./src/content/services.mjs";
 import { WORK } from "./src/content/work.mjs";
 import { TOOLS, repoUrl } from "./src/content/opensource.mjs";
 import { ARTICLES } from "./src/content/articles.mjs";
-import { MARK_PATH, BRAND_BLUE, CSP, both, servicePath, toolPath, projectPath, articlePath } from "./src/templates/base.mjs";
+import { MARK_PATH, BRAND_INK, CSP, both, servicePath, toolPath, projectPath, articlePath } from "./src/templates/base.mjs";
 import { home } from "./src/templates/home.mjs";
 import { cybersecurity, servicesIndex, serviceDetail } from "./src/templates/security.mjs";
 import { openSourceIndex, toolDetail, labs } from "./src/templates/opensource.mjs";
 import { projectsIndex, projectDetail } from "./src/templates/projects.mjs";
 import { researchIndex, article } from "./src/templates/research.mjs";
 import { engineering, about } from "./src/templates/about.mjs";
-import { contact, privacy, notFound, redirectStub } from "./src/templates/contact.mjs";
+import { contact, privacy, notFound, redirectStub, rootPage } from "./src/templates/contact.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const dist = join(root, "dist");
@@ -56,6 +56,8 @@ await add(ROUTES.about, "0.7", about);
 await add(ROUTES.contact, "0.6", contact);
 await add(ROUTES.privacy, "0.2", privacy);
 await write("404.html", notFound());
+// Root: sends each visitor to their browser language (Spanish → /es/, anything else → /en/, the x-default).
+await write("/", rootPage());
 
 // ---------- Legacy URLs → new routes ----------
 // GitHub Pages cannot send HTTP 301s, so every old URL gets a canonical + meta-refresh stub.
@@ -105,7 +107,7 @@ ${urls}
     "llms.txt",
     `# CodeGurex
 
-> CodeGurex is the independent technology practice and open-source lab of ${SITE.person}, a self-taught software developer based in Manta, Ecuador. Main specialization: application and API security (authorized reviews only). Also publishes open-source security tools and builds software for small and medium businesses. It is not an agency and has no employees. Spanish and English. Contact: ${SITE.email}.
+> CodeGurex is the independent technology practice and open-source lab of ${SITE.person}, a self-taught software developer working remotely. Main specialization: application and API security (authorized reviews only). Also publishes open-source security tools and builds software for small and medium businesses. It is not an agency and has no employees. Spanish and English. Contact: ${SITE.email}.
 
 Everything on the site states its real status (in production, published, in development, experimental, private) and the evidence behind it. No invented clients, metrics or certifications. Security services are not certified penetration tests or compliance audits.
 
@@ -147,10 +149,10 @@ await write(
       name: "CodeGurex",
       short_name: "CodeGurex",
       description: "Cybersecurity. Engineering. Open Source.",
-      start_url: "/es/",
+      start_url: "/",
       display: "standalone",
-      background_color: "#0B1020",
-      theme_color: "#0B1020",
+      background_color: "#F5F4F0",
+      theme_color: "#F5F4F0",
       icons: [
         { src: "/favicon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
         { src: "/assets/mark.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },
@@ -160,7 +162,7 @@ await write(
     2,
   ),
 );
-await write("assets/mark.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="${BRAND_BLUE}" d="${MARK_PATH}"/></svg>\n`);
+await write("assets/mark.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="${BRAND_INK}"/><path fill="#F5F4F0" transform="translate(14 14) scale(.72)" d="${MARK_PATH}"/></svg>\n`);
 // Applied by Cloudflare Pages-compatible edges; GitHub Pages ignores it (the CSP is also sent as <meta>).
 await write(
   "_headers",

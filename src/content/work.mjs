@@ -18,8 +18,8 @@ export const WORK = [
       "Training, sports nutrition, progress tracking and access to professionals in one platform, with security designed from the database up.",
     ),
     context: L(
-      "PREZ nace para atletas de artes marciales y deportes de combate, empezando por el mercado de Manta, Ecuador. La plataforma reúne en un solo lugar lo que hoy está disperso: planes de entrenamiento, nutrición, progreso y consultas con profesionales.",
-      "PREZ is built for martial-arts and combat-sports athletes, starting in Manta, Ecuador. It brings together what is usually scattered: training plans, nutrition, progress and consultations with professionals.",
+      "PREZ nace para atletas de artes marciales y deportes de combate. La plataforma reúne en un solo lugar lo que hoy está disperso: planes de entrenamiento, nutrición, progreso y consultas con profesionales.",
+      "PREZ is built for martial-arts and combat-sports athletes. It brings together what is usually scattered: training plans, nutrition, progress and consultations with professionals.",
     ),
     challenge: L(
       "La plataforma maneja datos de salud y progreso personal, perfiles de profesionales y, más adelante, pagos recurrentes. Un error de autorización no sería un detalle visual: expondría datos sensibles de otra persona.",
@@ -148,8 +148,8 @@ export const WORK = [
       "KPIs, targets, month-end projection, rep and product rankings, sales alerts and Excel import in an installable app.",
     ),
     context: L(
-      "El equipo comercial de un fabricante ecuatoriano de productos de limpieza gestionaba ventas y pedidos en hojas de cálculo, sin una vista común de metas ni de clientes que dejaban de comprar.",
-      "The sales team of an Ecuadorian cleaning-products manufacturer managed sales and orders in spreadsheets, with no shared view of targets or of customers who had stopped buying.",
+      "El equipo comercial de un fabricante de productos de limpieza gestionaba ventas y pedidos en hojas de cálculo, sin una vista común de metas ni de clientes que dejaban de comprar.",
+      "The sales team of a cleaning-products manufacturer managed sales and orders in spreadsheets, with no shared view of targets or of customers who had stopped buying.",
     ),
     challenge: L(
       "Convertir datos comerciales dispersos en decisiones: quién vende, qué cae, a quién llamar y si el mes cerrará por encima de la meta.",
@@ -192,7 +192,7 @@ export const WORK = [
     slug: L("brisel-catalogo-mayorista", "brisel-wholesale-catalog"),
     name: "BRISEL",
     kind: L("Catálogo mayorista con pedido por WhatsApp", "Wholesale catalog with WhatsApp ordering"),
-    sector: L("Moda · Ropa femenina al por mayor · Ecuador", "Fashion · Women's wholesale clothing · Ecuador"),
+    sector: L("Moda · Ropa femenina al por mayor", "Fashion · Women's wholesale clothing"),
     status: "published",
     year: "2026",
     disciplines: ["web", "engineering"],
@@ -203,8 +203,8 @@ export const WORK = [
       "Wholesale women's clothing catalog: automatic dozen pricing, ordering by colour and size, and the full order sent neatly to WhatsApp.",
     ),
     context: L(
-      "BRISEL es una marca ecuatoriana que vende ropa femenina al por mayor a tiendas y revendedoras de todo el país. Sus compradoras piden muchas prendas a la vez, en varios colores y tallas, y coordinan el pago y el envío por WhatsApp.",
-      "BRISEL is an Ecuadorian brand selling women's clothing wholesale to shops and resellers across the country. Its buyers order many garments at once, in several colours and sizes, and arrange payment and shipping over WhatsApp.",
+      "BRISEL es una marca que vende ropa femenina al por mayor a tiendas y revendedoras. Sus compradoras piden muchas prendas a la vez, en varios colores y tallas, y coordinan el pago y el envío por WhatsApp.",
+      "BRISEL is a brand selling women's clothing wholesale to shops and resellers. Its buyers order many garments at once, in several colours and sizes, and arrange payment and shipping over WhatsApp.",
     ),
     challenge: L(
       "Armar un pedido mayorista por mensajes sueltos es lento y propenso a errores: qué modelo, qué color, cuántas por talla y a qué precio. Además, las reglas del negocio —pedido mínimo, precio por docena del mismo modelo, precio de venta sugerido— tenían que entenderse sin explicación, desde el celular y sin depender de un servidor ni de una base de datos.",
@@ -309,7 +309,7 @@ export const WORK = [
     slug: L("consultorio-adulam", "adulam-medical-practice"),
     name: L("Consultorio Médico Familiar ADULAM", "ADULAM Family Medical Practice"),
     kind: L("Sitio web de salud · medicina familiar 24 horas", "Healthcare website · 24-hour family medicine"),
-    sector: L("Salud · Medicina familiar · Manta", "Healthcare · Family medicine · Manta"),
+    sector: L("Salud · Medicina familiar", "Healthcare · Family medicine"),
     status: "production",
     year: "2026",
     disciplines: ["web"],
@@ -319,16 +319,16 @@ export const WORK = [
       "New website for a 24-hour medical practice: services with ready-made WhatsApp messages, directions and health tips with official sources. Works without JavaScript.",
     ),
     context: L(
-      "ADULAM es un consultorio de medicina general y atención familiar en Manta, Ecuador, con el que trabajo desde 2022. Atiende de día en el consultorio y de noche con aviso previo, y sus pacientes llegan sobre todo por WhatsApp e Instagram. Este sitio reemplaza a la primera versión que desarrollé para el consultorio.",
-      "ADULAM is a general and family-medicine practice in Manta, Ecuador, which I have worked with since 2022. It sees patients at the practice during the day and at night by prior contact, and most patients arrive through WhatsApp and Instagram. This site replaces the first version I built for the practice.",
+      "ADULAM es un consultorio de medicina general y atención familiar con el que trabajo desde 2022. Atiende de día en el consultorio y de noche con aviso previo, y sus pacientes llegan sobre todo por WhatsApp e Instagram. Este sitio reemplaza a la primera versión que desarrollé para el consultorio.",
+      "ADULAM is a general and family-medicine practice I have worked with since 2022. It sees patients at the practice during the day and at night by prior contact, and most patients arrive through WhatsApp and Instagram. This site replaces the first version I built for the practice.",
     ),
     challenge: L(
       "Explicar con claridad algo poco común —atención 24 horas con reglas distintas de día y de noche—, guiar a pacientes hasta una dirección difícil de encontrar y publicar contenido de salud responsable, sin inventar datos ni recoger información clínica por canales inadecuados.",
       "Explain something unusual — 24-hour care with different rules by day and by night — guide patients to a hard-to-find address, and publish responsible health content, without inventing data or collecting clinical information through the wrong channels.",
     ),
     solution: L(
-      "Un sitio estático en Astro, con muy poco JavaScript y sin frameworks de interfaz. Cada servicio abre WhatsApp con el mensaje preparado. Una sección de llegada combina ruta escrita, mapa y el reel \u201cCómo llegar\u201d del consultorio, recomprimido de 21 MB a 4,3 MB. Los consejos de salud nacen de sus publicaciones de Instagram, citan siempre una fuente oficial (OMS, OPS o MSP) y llevan sello de revisión del equipo médico. Donde faltaba un dato, el sitio no lo inventa: lo deja fuera y queda registrado como pendiente.",
-      "A static site in Astro, with very little JavaScript and no UI framework. Every service opens WhatsApp with a prepared message. A directions section combines written route, map and the practice's \u201cHow to get here\u201d reel, recompressed from 21 MB to 4.3 MB. Health tips come from the practice's Instagram posts, always cite an official source (WHO, PAHO or Ecuador's Ministry of Health) and carry a medical-team review seal. Where data was missing, the site does not invent it: it leaves it out and logs it as pending.",
+      "Un sitio estático en Astro, con muy poco JavaScript y sin frameworks de interfaz. Cada servicio abre WhatsApp con el mensaje preparado. Una sección de llegada combina ruta escrita, mapa y el reel \u201cCómo llegar\u201d del consultorio, recomprimido de 21 MB a 4,3 MB. Los consejos de salud nacen de sus publicaciones de Instagram, citan siempre una fuente oficial (OMS, OPS o el Ministerio de Salud) y llevan sello de revisión del equipo médico. Donde faltaba un dato, el sitio no lo inventa: lo deja fuera y queda registrado como pendiente.",
+      "A static site in Astro, with very little JavaScript and no UI framework. Every service opens WhatsApp with a prepared message. A directions section combines written route, map and the practice's \u201cHow to get here\u201d reel, recompressed from 21 MB to 4.3 MB. Health tips come from the practice's Instagram posts, always cite an official source (WHO, PAHO or the national Ministry of Health) and carry a medical-team review seal. Where data was missing, the site does not invent it: it leaves it out and logs it as pending.",
     ),
     architecture: [
       [L("Contenido", "Content"), [L("Datos del consultorio en un solo archivo", "Practice data in a single file"), L("Consejos en Markdown", "Tips in Markdown")]],
@@ -373,7 +373,6 @@ export const WORK = [
     ],
     link: "https://adulam-bnm.pages.dev/",
     images: [
-      ["adulam-home", L("Inicio del sitio de ADULAM: medicina familiar en Manta, de día y de noche", "ADULAM homepage: family medicine in Manta, day and night")],
       ["adulam-consejos", L("Sección de consejos de salud con fuente oficial y formato mito o verdad", "Health-tips section with official sources and a myth-or-fact format")],
     ],
   },
@@ -483,15 +482,7 @@ export const WORK_ORDER = ["brisel", "adulam", "prez", "crm", "barbus", "costflo
 WORK.sort((a, b) => WORK_ORDER.indexOf(a.id) - WORK_ORDER.indexOf(b.id));
 
 // Other verified-by-owner work without a full case study yet.
-export const INDEX_ONLY = [
-  {
-    name: "AlertManta",
-    kind: L("Plataforma de información local: clima, oleaje, tráfico, alertas y noticias con mapa y moderación", "Local information platform: weather, surf, traffic, alerts and news with a map and moderation"),
-    stack: "Next.js · Maps",
-    status: "published",
-    note: L("Documentado por el propietario; caso en preparación", "Documented by the owner; case study in preparation"),
-  },
-];
+export const INDEX_ONLY = [];
 
 // CodeGurex 2.0: one English slug per project (same in both languages) and a category.
 const PROJECT_META = {

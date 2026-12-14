@@ -78,6 +78,8 @@ for (const [url, { file, html }] of pages) {
   // Secrets and private contact data must never ship.
   if (/(ghp_[A-Za-z0-9]{20,}|github_pat_|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----)/.test(html)) fail(file, "looks like a secret");
   if (/jossdevvv@/i.test(html)) fail(file, "exposes the owner's private email");
+  // Owner's decision: no physical location anywhere on the site (international positioning).
+  if (/\b(manta|ecuador|ecuatorian[ao]s?|ecuadorian|manab[ií]|GMT-5|es[-_]EC)\b|\+593/i.test(html)) fail(file, "mentions a physical location (Manta / Ecuador)");
   // Identity: an independent practice, not a company.
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     if (/"@type":"(Organization|ProfessionalService|LocalBusiness|Corporation)"/.test(m[1])) fail(file, "schema implies a company (Organization/ProfessionalService)");
@@ -153,6 +155,11 @@ for (const [url, { file, html }] of pages) {
 const sitemap = await readFile(join(dist, "sitemap.xml"), "utf8");
 for (const m of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   if (!pages.has(m[1].replace(ORIGIN, ""))) fail("sitemap.xml", `lists missing page ${m[1]}`);
+}
+
+for (const aux of ["llms.txt", "site.webmanifest", "robots.txt"]) {
+  const text = await readFile(join(dist, aux), "utf8");
+  if (/\b(manta|ecuador|ecuadorian|ecuatorian[ao]s?)\b|\+593/i.test(text)) fail(aux, "mentions a physical location (Manta / Ecuador)");
 }
 
 if (failures.length) {

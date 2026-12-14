@@ -18,14 +18,10 @@ ${hero({
   trail,
   kicker: _("Contacto", "Contact"),
   h1: _("Cuéntame qué necesitas revisar o construir", "Tell me what you need reviewed or built"),
-  lead: _(
-    "No necesitas un alcance técnico perfecto. Describe el contexto y te respondo personalmente con un siguiente paso concreto.",
-    "You do not need a perfect technical scope. Describe the context and I will reply personally with a concrete next step.",
-  ),
+  lead: _("No necesitas un alcance perfecto. Describe el contexto y te respondo con un siguiente paso.", "You do not need a perfect scope. Describe the context and I will reply with a next step."),
   side: ficha([
-    [_("Respuesta", "Reply"), _("Por el canal que elijas", "Through the channel you choose")],
-    [_("Idiomas", "Languages"), _("Español · Inglés básico", "Spanish · Basic English")],
-    [_("Zona horaria", "Time zone"), "Ecuador · GMT-5"],
+    [_("Modalidad", "Mode"), _("Remoto", "Remote")],
+    [_("Respuesta", "Reply"), _("Personal, por el canal que elijas", "Personal, through the channel you choose")],
   ]),
 })}
 <section class="section">
@@ -95,17 +91,17 @@ ${hero({
       <h2 id="direct-title" class="mono small-title">${_("Contacto directo", "Direct contact")}</h2>
       ${ficha([
         [_("Correo", "Email"), `<a href="mailto:${SITE.email}">${SITE.email}</a>`],
-        ["WhatsApp", external(SITE.whatsapp, SITE.phoneDisplay)],
+        ["WhatsApp", external(SITE.whatsapp, _("Escribir por WhatsApp", "Message on WhatsApp"))],
         ["GitHub", external(SITE.github, "gurexdev")],
-        [_("Ubicación", "Location"), t(UI.location, lang)],
+        ["LinkedIn", external(SITE.linkedin, "codegurex")],
       ])}
       ${notice(_("No envíes contraseñas, tokens, llaves privadas ni datos de pacientes o clientes en el primer mensaje.", "Do not send passwords, tokens, private keys or patient/customer data in the first message."), "warn")}
-      ${notice(`<strong>${_("Revisiones de seguridad.", "Security reviews.")}</strong> ${t(UI.authorized, lang)}`)}
-      <ol class="steps steps-v">
-        <li><span class="mono">01</span><h3>${_("Leo tu mensaje", "I read your message")}</h3><p>${_("Si hace falta, te pido lo mínimo necesario para entender el contexto.", "If needed, I ask for the minimum required to understand the context.")}</p></li>
-        <li><span class="mono">02</span><h3>${_("Conversamos", "We talk")}</h3><p>${_("Una llamada corta para entender el objetivo y las restricciones.", "A short call to understand goals and constraints.")}</p></li>
-        <li><span class="mono">03</span><h3>${_("Propuesta escrita", "Written proposal")}</h3><p>${_("Alcance, entregables, condiciones y, en seguridad, la autorización firmada.", "Scope, deliverables, terms and, for security, the signed authorization.")}</p></li>
+      <ol class="steps-mini mono">
+        <li><span>01</span>${_("Leo tu mensaje", "I read your message")}</li>
+        <li><span>02</span>${_("Llamada corta", "Short call")}</li>
+        <li><span>03</span>${_("Propuesta escrita", "Written proposal")}</li>
       </ol>
+      <p class="muted"><small>${t(UI.authorized, lang)}</small></p>
     </aside>
   </div>
 </section>`;
@@ -128,8 +124,8 @@ export function privacy(lang) {
     [
       L("Responsable", "Controller"),
       L(
-        `${SITE.person}, persona natural con domicilio en Manta, Ecuador, que opera codegurex.com bajo el nombre CodeGurex, es responsable del tratamiento descrito aquí. Contacto: ${mail("Datos personales")}.`,
-        `${SITE.person}, an individual based in Manta, Ecuador, who runs codegurex.com under the name CodeGurex, is the controller for the processing described here. Contact: ${mail("Personal data")}.`,
+        `${SITE.person}, persona natural que opera codegurex.com bajo el nombre CodeGurex, es responsable del tratamiento descrito aquí. Contacto: ${mail("Datos personales")}.`,
+        `${SITE.person}, an individual who runs codegurex.com under the name CodeGurex, is the controller for the processing described here. Contact: ${mail("Personal data")}.`,
       ),
     ],
     [
@@ -149,8 +145,8 @@ export function privacy(lang) {
     [
       L("Proveedores", "Providers"),
       L(
-        "WhatsApp/Meta (canal de mensajes que eliges), GitHub Pages (alojamiento), Cloudflare (DNS, entrega y protección) y Google Analytics (medición, solo con consentimiento). Pueden procesar información fuera de Ecuador según sus propias políticas.",
-        "WhatsApp/Meta (the messaging channel you choose), GitHub Pages (hosting), Cloudflare (DNS, delivery and protection) and Google Analytics (measurement, only with consent). They may process information outside Ecuador under their own policies.",
+        "WhatsApp/Meta (canal de mensajes que eliges), GitHub Pages (alojamiento), Cloudflare (DNS, entrega y protección) y Google Analytics (medición, solo con consentimiento). Pueden procesar información fuera de tu país según sus propias políticas.",
+        "WhatsApp/Meta (the messaging channel you choose), GitHub Pages (hosting), Cloudflare (DNS, delivery and protection) and Google Analytics (measurement, only with consent). They may process information outside your country under their own policies.",
       ),
     ],
     [
@@ -163,8 +159,8 @@ export function privacy(lang) {
     [
       L("Tus derechos", "Your rights"),
       L(
-        `Puedes solicitar acceso, rectificación, eliminación, oposición, suspensión o portabilidad, y retirar tu consentimiento, escribiendo a ${mail("Datos personales")} con el asunto “Datos personales”. También puedes reclamar ante la Superintendencia de Protección de Datos Personales del Ecuador.`,
-        `You may request access, rectification, erasure, objection, restriction or portability, and withdraw consent, by writing to ${mail("Personal data")} with the subject “Personal data”. You may also complain to Ecuador's Superintendency for Personal Data Protection.`,
+        `Puedes solicitar acceso, rectificación, eliminación, oposición, suspensión o portabilidad, y retirar tu consentimiento, escribiendo a ${mail("Datos personales")} con el asunto “Datos personales”. También puedes reclamar ante la autoridad de protección de datos competente.`,
+        `You may request access, rectification, erasure, objection, restriction or portability, and withdraw consent, by writing to ${mail("Personal data")} with the subject “Personal data”. You may also complain to the competent data protection authority.`,
       ),
     ],
     [
@@ -242,6 +238,28 @@ export function redirectStub(target, lang = "es") {
 <link rel="stylesheet" href="/assets/site.css?v=${ASSET_VERSION}">
 </head>
 <body><p class="redirect">${lang === "es" ? "Esta página se movió a" : "This page moved to"} <a href="${target}">${url}</a>.</p></body>
+</html>
+`;
+}
+
+/** Root URL: Spanish browsers go to /es/, everyone else (and crawlers) to /en/, the x-default. */
+export function rootPage() {
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/assets/root.js?v=${ASSET_VERSION}"></script>
+<noscript><meta http-equiv="refresh" content="0; url=/en/"></noscript>
+<title>CodeGurex — Application Security &amp; Software Engineering</title>
+<link rel="canonical" href="${SITE.origin}/en/">
+<link rel="alternate" hreflang="es" href="${SITE.origin}/es/">
+<link rel="alternate" hreflang="en" href="${SITE.origin}/en/">
+<link rel="alternate" hreflang="x-default" href="${SITE.origin}/en/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/assets/site.css?v=${ASSET_VERSION}">
+</head>
+<body><p class="redirect"><a href="/en/">English</a> · <a href="/es/" lang="es">Español</a></p></body>
 </html>
 `;
 }
