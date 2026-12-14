@@ -11,7 +11,7 @@
 | | |
 |---|---|
 | Marca | **CODEGUREX** |
-| Qué es | Práctica técnica independiente y laboratorio de código abierto de José Alejandro Gutiérrez Guerrero (Manta, Ecuador) |
+| Qué es | Práctica técnica independiente y laboratorio de código abierto de José Alejandro Gutiérrez Guerrero (trabajo remoto) |
 | Lema | *Cybersecurity. Engineering. Open Source.* |
 | Concepto | ES: *Desarrollo tecnología. Investigo seguridad. Construyo herramientas.* · EN: *I build technology. I research security. I create tools.* |
 | Voz | **Primera persona del singular.** Nada de "nosotros", "nuestro equipo", "empresa" ni "CEO". |
@@ -38,7 +38,7 @@ Todas las rutas existen en los dos idiomas con el mismo *slug* (en inglés), sal
 /{lang}/research/                        Publicaciones técnicas
 /{lang}/research/{slug-por-idioma}/      Artículo
 /{lang}/labs/                            Laboratorios documentados (sin páginas delgadas)
-/{lang}/engineering/                     Ingeniería: cómo construyo, métricas reales, Manta y Ecuador
+/{lang}/engineering/                     Ingeniería: cómo construyo, métricas reales y tecnología
 /{lang}/about/                           Perfil profesional
 /{lang}/contact/                         Contacto
 /{lang}/privacy/                         Privacidad
@@ -114,22 +114,23 @@ Todo sigue en `src/content/*.mjs` como objetos `{ es, en }`, que es lo que ya fu
 
 **Dirección:** editorial técnico + documentación de seguridad. La composición se apoya en la tipografía, la retícula y el texto real. Nada de decoración.
 
-### Tokens
+### Tokens ("Paper & Ink", revisión de diciembre de 2026)
+
+El primer diseño 2.0 era oscuro y azul. El dueño lo descartó por genérico y por exceso de texto; se sustituyó por un sistema claro y editorial: papel cálido, tinta negra y un único acento bermellón.
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--bg` | `#0B1020` | Fondo |
-| `--surface` | `#111827` | Bloques, código, tablas |
-| `--surface-2` | `#172033` | Hover, bloques anidados |
-| `--line` | `#1F2A40` | Reglas y bordes |
-| `--line-strong` | `#2E3B57` | Reglas de sección |
-| `--text` | `#E5E7EB` | Texto principal |
-| `--muted` | `#9CA3AF` | Texto secundario (≈ 7:1 sobre `--bg`) |
-| `--blue` | `#2563EB` | Botón principal, marca |
-| `--accent` | `#60A5FA` | Enlaces, foco, marcadores |
-| `--ok` / `--warn` / `--plan` | `#34D399` / `#FBBF24` / `#94A3B8` | Estados (siempre acompañados de texto) |
+| `--paper` | `#F5F4F0` | Fondo |
+| `--paper-2` | `#ECEAE4` | Avisos, imágenes en carga |
+| `--ink` | `#111110` | Titulares, botones, reglas de sección, cierre y pie |
+| `--text` | `#22211F` | Texto principal |
+| `--muted` | `#5F5C55` | Texto secundario (6:1 sobre `--paper`) |
+| `--line` | `#D9D6CE` | Filetes |
+| `--accent` | `#E3461D` | Solo decorativo: puntos del titular, subrayados, foco, marcadores (3,7:1, nunca texto pequeño) |
+| `--accent-ink` | `#B5330D` | Acento cuando es texto o fondo de botón en hover (5,5:1) |
+| `--ok` / `--warn` | `#1E7A4C` / `#C98A0A` | Puntos de estado (siempre acompañados de texto) |
 
-Un solo tema oscuro. La lectura larga (artículos) usa la misma base con una medida de línea de 68 caracteres y un interlineado de 1,7.
+Sin sombras, sin degradados, sin esquinas redondeadas. Las capturas de proyectos se muestran en escala de grises y recuperan el color al pasar el cursor (solo en dispositivos con hover).
 
 ### Tipografía
 
@@ -169,7 +170,7 @@ Solo transiciones de color y subrayado (150 ms). `prefers-reduced-motion` las de
 
 ## 7. SEO y datos estructurados
 
-- Entidad principal: `Person` (`/#person`) con `jobTitle`, `knowsAbout`, `sameAs` (GitHub, LinkedIn) y `address` (Manta, Ecuador). **Se elimina `ProfessionalService` / `Organization`.**
+- Entidad principal: `Person` (`/#person`) con `jobTitle`, `knowsAbout`, `sameAs` (GitHub, LinkedIn) y `address` (trabajo remoto). **Se elimina `ProfessionalService` / `Organization`.**
 - `WebSite` (`/#website`) con `publisher` → `/#person`.
 - `Service` en cada servicio con `provider` → `/#person` y `areaServed`.
 - `SoftwareSourceCode` en cada herramienta. `CreativeWork` en cada proyecto. `Article` en cada publicación (`author` → `/#person`).

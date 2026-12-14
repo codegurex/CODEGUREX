@@ -95,7 +95,18 @@ Después de cada fase: build, validación y QA. El resultado de cada una queda e
 
 Si algo falla tras el merge: revertir el commit del merge en `main` (GitHub → *Revert*) y el workflow vuelve a publicar la versión anterior en unos dos minutos. Las reglas de Cloudflare son independientes y se pueden desactivar.
 
-## 6. Acciones del dueño
+## 6. Revisión de diseño y alcance internacional (diciembre de 2026)
+
+Pedido del dueño tras ver el primer diseño 2.0: menos texto, nada de azul, un diseño minimalista y propio, ninguna mención a Manta o Ecuador y mejor SEO para otros países.
+
+| Cambio | Detalle |
+|---|---|
+| Sistema visual | "Paper & Ink" (ver `CODEGUREX_2_ARCHITECTURE.md` §5). OG, favicon, `mark.svg`, manifiesto y la captura de codegurex.com regenerados |
+| Menos texto | Portada: titular, una línea, dos botones, trabajo seleccionado con capturas, servicios como lista de nombres, herramientas, tres artículos. Servicios: alcance, entregables, limitaciones y requisitos en una sola rejilla; método solo con nombres. Proyectos: funciones, stack y capturas a la vista; contexto, arquitectura, resultados y evidencia dentro de un `<details>` (sigue indexable). Ingeniería sin pipeline ni sección local |
+| Sin ubicación | Textos, `Person.address`, `areaServed` (ahora `Worldwide`), `og:locale` (`es_LA`), privacidad, contacto, `llms.txt`, OG. El número de WhatsApp ya no se muestra. AlertManta salió del índice. Capturas: ADULAM usa solo la de consejos; en PREZ y BRISEL se tapó la línea con la ubicación. `validate.mjs` falla si vuelve a aparecer |
+| SEO internacional | Títulos y descripciones con las búsquedas reales ("Web Application Security Testing", "API Security Testing", "Custom Software Development"…), `SERVICE_SEO` por servicio, raíz `/` con detección de idioma y `x-default` en inglés |
+
+## 7. Acciones del dueño
 
 1. Aprobar el PR (= publicar).
 2. Cloudflare: importar `docs/cloudflare-redirects.csv` en Bulk Redirects y desactivar el robots.txt gestionado (*AI Crawl Control*).

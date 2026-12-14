@@ -12,7 +12,7 @@
 
 ---
 
-CodeGurex es la práctica técnica independiente y el laboratorio de código abierto de **José Alejandro Gutiérrez Guerrero** (Manta, Ecuador). No es una agencia ni una empresa con equipo.
+CodeGurex es la práctica técnica independiente y el laboratorio de código abierto de **José Alejandro Gutiérrez Guerrero**, con trabajo 100 % remoto. No es una agencia ni una empresa con equipo.
 
 | Orden | Área | Qué incluye |
 |---|---|---|

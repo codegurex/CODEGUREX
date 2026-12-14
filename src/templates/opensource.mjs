@@ -67,22 +67,17 @@ export function openSourceIndex(lang) {
 ${hero({
   lang,
   trail,
-  kicker: _("02 · Open Source", "02 · Open Source"),
+  kicker: "Open Source",
   h1: t(PAGE_SEO.openSource.h1, lang),
-  lead: _(
-    "Herramientas de seguridad y redes que escribo y publico en GitHub. El repositorio es la fuente de verdad: si algo no está publicado allí, aquí aparece como no publicado.",
-    "Security and networking tools I write and publish on GitHub. The repository is the source of truth: if something is not published there, it shows here as not published.",
-  ),
+  lead: _("Herramientas de seguridad y redes que escribo y publico en GitHub.", "Security and networking tools I write and publish on GitHub."),
   side: ficha([
-    [_("Herramientas", "Tools"), String(TOOLS.length)],
     [_("Fuente de verdad", "Source of truth"), external(SITE.github, "github.com/gurexdev")],
-    [_("Descargas", "Downloads"), _("Desde GitHub Releases, cuando existan", "From GitHub Releases, once they exist")],
     [_("Verificado", "Verified"), `<time datetime="${SITE.updated}">${SITE.updated}</time>`],
   ]),
 })}
 <section class="section" aria-labelledby="catalog-title">
   <div class="wrap">
-    ${secHead("01", "catalog-title", _("Catálogo", "Catalog"), _("Busca por nombre, lenguaje o función. Los filtros funcionan sin recargar la página.", "Search by name, language or purpose. Filters work without reloading the page."))}
+    ${secHead("01", "catalog-title", _("Catálogo", "Catalog"))}
     <form class="filters" role="search" data-catalog-filters aria-label="${_("Filtrar herramientas", "Filter tools")}">
       <div class="field grow"><label for="q">${_("Buscar", "Search")}</label><input id="q" type="search" data-filter-key="q" autocomplete="off" placeholder="${_("p. ej. phishing, Python", "e.g. phishing, Python")}"></div>
       ${select("cat-filter", _("Categoría", "Category"), _("Todas", "All"), categories.map((c) => [c, t(TOOL_CATEGORIES[c], lang)]))}
@@ -93,13 +88,13 @@ ${hero({
     <p class="empty" data-empty hidden>${_("Ninguna herramienta coincide con la búsqueda.", "No tool matches the search.")}</p>
   </div>
 </section>
-<section class="section band" aria-labelledby="policy-title">
+<section class="section" aria-labelledby="policy-title">
   <div class="wrap">
     ${secHead("02", "policy-title", _("Cómo leer este catálogo", "How to read this catalog"))}
-    <ul class="grid-3 cards">
-      <li><h3>${_("Estados", "Statuses")}</h3><p>${_("Experimental, Alfa, Beta, Estable o Archivado. Hoy todas son experimentales: funcionan, pero no están pensadas para producción.", "Experimental, Alpha, Beta, Stable or Archived. Today all of them are experimental: they work, but they are not meant for production.")}</p></li>
-      <li><h3>${_("Versiones y licencias", "Versions and licenses")}</h3><p>${_("Solo muestro una versión cuando hay un GitHub Release, y una licencia cuando el repositorio tiene archivo LICENSE.", "I only show a version when there is a GitHub Release, and a license when the repository has a LICENSE file.")}</p></li>
-      <li><h3>${_("Uso responsable", "Responsible use")}</h3><p>${_("Las herramientas de análisis de red solo deben usarse sobre equipos propios o con autorización escrita.", "Network analysis tools must only be used on your own machines or with written authorization.")}</p></li>
+    <ul class="grid-3 cells">
+      <li><h3>${_("Estados", "Statuses")}</h3><p>${_("Hoy todas son experimentales: no están pensadas para producción.", "All are experimental today: not meant for production.")}</p></li>
+      <li><h3>${_("Versiones y licencias", "Versions and licenses")}</h3><p>${_("Solo con un GitHub Release o un archivo LICENSE.", "Only with a GitHub Release or a LICENSE file.")}</p></li>
+      <li><h3>${_("Uso responsable", "Responsible use")}</h3><p>${_("Análisis de red solo en equipos propios o autorizados.", "Network analysis only on your own or authorized machines.")}</p></li>
     </ul>
   </div>
 </section>
@@ -155,7 +150,7 @@ ${x.authorization ? `<div class="wrap">${notice(`<strong>${_("Uso autorizado.", 
     <div>${secHead(num(), "t-features", _("Qué hace", "What it does"))}${bullets(x.features, lang, "list checks")}</div>
   </div>
 </section>
-<section class="section band" aria-labelledby="t-install">
+<section class="section" aria-labelledby="t-install">
   <div class="wrap">
     ${secHead(num(), "t-install", _("Instalación y uso", "Installation and use"), _("Todavía no hay un paquete ni un release: se usa clonando el repositorio.", "There is no package or release yet: you use it by cloning the repository."))}
     <div class="split">
@@ -165,7 +160,7 @@ ${x.authorization ? `<div class="wrap">${notice(`<strong>${_("Uso autorizado.", 
   </div>
 </section>
 ${x.code ? `<section class="section" aria-labelledby="t-code"><div class="wrap">${secHead(num(), "t-code", _("Un fragmento del código", "An excerpt of the code"))}${codeBlock(x.code, `${_("Fragmento real", "Actual excerpt")} · ${esc(x.codeFile)}`, x.codeFile)}</div></section>` : ""}
-<section class="section${x.code ? " band" : ""}" aria-labelledby="t-limits">
+<section class="section" aria-labelledby="t-limits">
   <div class="wrap">
     ${secHead(num(), "t-limits", _("Limitaciones", "Limitations"))}
     ${bullets(x.limits, lang, "list limits")}
@@ -210,10 +205,7 @@ ${hero({
   trail,
   kicker: _("Experimentos", "Experiments"),
   h1: _("Laboratorio: experimentos y herramientas internas", "Labs: experiments and internal tools"),
-  lead: _(
-    "Lo que estoy construyendo o estudiando y todavía no es público. No son productos ni tienen fecha de lanzamiento; cuando algo esté listo, pasará al catálogo open source.",
-    "What I am building or studying that is not public yet. These are not products and have no launch date; when something is ready, it moves to the open-source catalog.",
-  ),
+  lead: _("Lo que estoy construyendo y todavía no es público. Sin fechas ni promesas.", "What I am building that is not public yet. No dates, no promises."),
 })}
 <section class="section" aria-labelledby="l-experiments">
   <div class="wrap">
@@ -229,7 +221,7 @@ ${hero({
     ).join("")}</ul>
   </div>
 </section>
-<section class="section band" aria-labelledby="l-learning">
+<section class="section" aria-labelledby="l-learning">
   <div class="wrap split">
     <div>${secHead("02", "l-learning", _("Lo que estoy estudiando", "What I am studying"))}
     ${notice(_("Son estudios y preparación en curso. Ninguno se presenta como certificación obtenida.", "These are ongoing studies and preparation. None is presented as a certification held."))}</div>
