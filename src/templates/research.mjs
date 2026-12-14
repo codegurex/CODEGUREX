@@ -51,19 +51,16 @@ export function researchIndex(lang) {
 ${hero({
   lang,
   trail,
-  kicker: _("04 · Notas técnicas", "04 · Technical notes"),
+  kicker: _("Notas técnicas", "Technical notes"),
   h1: _("Investigación en seguridad y software", "Security and software research"),
-  lead: _(
-    "Notas técnicas escritas desde proyectos reales: cómo se aísla un SaaS en la base de datos, qué incluye un pentest web y qué revisar antes de publicar un sitio.",
-    "Technical notes written from real projects: how to isolate a SaaS in the database, what a web pentest includes and what to check before publishing a site.",
-  ),
+  lead: _("Notas técnicas escritas desde proyectos reales.", "Technical notes written from real projects."),
 })}
 <section class="section" aria-labelledby="r-list">
   <div class="wrap">
     ${secHead("01", "r-list", _("Artículos", "Articles"))}
     <ol class="rows articles">${sorted
       .map(
-        (a, i) => `<li><a class="row" href="${articlePath(a, lang)}"><span class="row-num mono">${pad(i)}</span><span class="row-main"><strong class="row-title">${t(a.h1, lang)}</strong><span class="row-text">${t(a.description, lang)}</span></span><span class="row-meta mono">${t(a.topic, lang)}<br><time datetime="${a.published}">${dateLabel(a.published, lang)}</time></span><span class="row-go" aria-hidden="true">→</span></a></li>`,
+        (a, i) => `<li><a class="row" href="${articlePath(a, lang)}"><span class="row-num mono">${pad(i)}</span><span class="row-main"><strong class="row-title">${t(a.h1, lang)}</strong></span><span class="row-meta mono">${t(a.topic, lang)}<br><time datetime="${a.published}">${dateLabel(a.published, lang)}</time></span><span class="row-go" aria-hidden="true">→</span></a></li>`,
       )
       .join("")}</ol>
   </div>
@@ -103,7 +100,7 @@ export function article(a, lang) {
   <div class="wrap"><div class="prose article-body">${a.body.map((b) => renderBlock(b, lang)).join("")}</div></div>
 </section>
 </article>
-<section class="section band" aria-labelledby="related-title">
+<section class="section" aria-labelledby="related-title">
   <div class="wrap">
     ${secHead("→", "related-title", _("Relacionado con este artículo", "Related to this article"))}
     ${related(a.related, lang)}

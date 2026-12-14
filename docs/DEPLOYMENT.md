@@ -34,7 +34,9 @@ El sitio anterior queda íntegro en el historial:
 
 ## URLs anteriores
 
-Todas las URLs anteriores (raíz `/`, `/servicios/*`, `/trabajo/*`, `/blog/*`, `/en/work/*`, las 14 `.html` del primer sitio, etc.) están en `LEGACY_MAP` (`src/content/site.mjs`). El build genera para cada una:
+La raíz `/` no es una redirección del mapa: `rootPage()` carga `/assets/root.js`, que envía a `/es/` los navegadores en español y a `/en/` (el `x-default`) al resto; sin JavaScript, un `meta refresh` dentro de `<noscript>` lleva a `/en/`.
+
+Todas las demás URLs anteriores (`/servicios/*`, `/trabajo/*`, `/trabajo/*`, `/blog/*`, `/en/work/*`, las 14 `.html` del primer sitio, etc.) están en `LEGACY_MAP` (`src/content/site.mjs`). El build genera para cada una:
 
 - una página con `canonical` y `meta refresh` hacia la URL nueva (GitHub Pages no puede emitir 301);
 - una línea en `dist/_redirects`;

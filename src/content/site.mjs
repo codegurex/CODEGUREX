@@ -18,7 +18,7 @@ export const SITE = {
 };
 
 export const LANGS = ["es", "en"];
-export const LOCALE = { es: "es_EC", en: "en_US" };
+export const LOCALE = { es: "es_LA", en: "en_US" };
 
 const both = (slug) => L(`/es/${slug}`, `/en/${slug}`);
 export const ROUTES = {
@@ -68,7 +68,7 @@ export const UI = {
     "Todo lo publicado aquí se puede verificar. El estado de cada proyecto y herramienta se indica de forma explícita, y lo que no existe todavía no aparece como si existiera.",
     "Everything published here can be verified. The status of every project and tool is stated explicitly, and nothing that does not exist yet is shown as if it did.",
   ),
-  location: L("Manta, Ecuador · GMT-5 · Trabajo remoto", "Manta, Ecuador · GMT-5 · Remote"),
+  location: L("Trabajo remoto · Español e inglés", "Remote work · Spanish and English"),
   privacyPrefs: L("Preferencias de privacidad", "Privacy preferences"),
   privacy: L("Privacidad", "Privacy"),
   security: L("Seguridad", "Security"),
@@ -130,7 +130,6 @@ export const TOOL_CATEGORIES = {
 // Old URL → new URL. Every entry points straight at the final URL (no chains).
 // Used to generate redirect pages, dist/_redirects and docs/cloudflare-redirects.csv.
 export const LEGACY_MAP = {
-  "/": "/es/",
   "/soluciones/": "/es/services/",
   "/servicios/": "/es/services/",
   "/servicios/seguridad-aplicaciones/": "/es/services/application-security/",

@@ -4,17 +4,17 @@ import { L } from "./site.mjs";
 // Detail pages (services, tools, projects, articles) build theirs from their own data.
 export const PAGE_SEO = {
   home: {
-    title: L("CodeGurex — Ciberseguridad, ingeniería y open source", "CodeGurex — Cybersecurity, engineering and open source"),
+    title: L("CodeGurex — Seguridad web, APIs y desarrollo de software", "CodeGurex — Application Security & Software Engineering"),
     description: L(
-      "Práctica técnica independiente de José Gutiérrez en Manta, Ecuador: seguridad de aplicaciones y APIs, herramientas de código abierto e ingeniería de software.",
-      "Independent technology practice of José Gutiérrez in Manta, Ecuador: application and API security, open-source tools and software engineering.",
+      "Pruebas de seguridad para aplicaciones web y APIs, herramientas open source y desarrollo de software seguro. Práctica independiente de José Gutiérrez, 100 % remota.",
+      "Web application and API security testing, open-source security tools and secure software development. Independent practice of José Gutiérrez, fully remote.",
     ),
   },
   cybersecurity: {
-    title: L("Ciberseguridad de aplicaciones y APIs | CodeGurex", "Application and API security | CodeGurex"),
+    title: L("Pruebas de seguridad web y APIs | CodeGurex", "Web App & API Security Testing | CodeGurex"),
     description: L(
-      "Revisiones de seguridad autorizadas para aplicaciones web, APIs, infraestructura web y funciones con IA, con alcance escrito, evidencia y límites claros.",
-      "Authorized security reviews for web applications, APIs, web infrastructure and AI features, with a written scope, evidence and clear limitations.",
+      "Revisiones de seguridad autorizadas para aplicaciones web, APIs, infraestructura cloud y funciones con IA, guiadas por OWASP, con alcance escrito y evidencia.",
+      "Authorized security testing for web applications, APIs, cloud infrastructure and AI/LLM features, guided by OWASP, with a written scope and reproducible evidence.",
     ),
     h1: L("Seguridad para aplicaciones web, APIs e infraestructura", "Security for web applications, APIs and infrastructure"),
   },
@@ -59,18 +59,18 @@ export const PAGE_SEO = {
     h1: L("Laboratorio", "Labs"),
   },
   engineering: {
-    title: L("Ingeniería de software segura | CodeGurex", "Secure software engineering | CodeGurex"),
+    title: L("Desarrollo de software seguro a medida | CodeGurex", "Secure Custom Software Development | CodeGurex"),
     description: L(
-      "Sitios web, aplicaciones SaaS y sistemas a medida con autorización en la base de datos, pruebas automatizadas y despliegue verificable. Desde Manta, Ecuador.",
-      "Websites, SaaS applications and custom systems with database-level authorization, automated tests and verifiable deployment. From Manta, Ecuador.",
+      "Sitios web, aplicaciones SaaS y sistemas a medida con autorización en la base de datos, pruebas automatizadas y despliegue verificable. Trabajo remoto.",
+      "Websites, SaaS applications and custom systems with database-level authorization, automated tests and verifiable deployment. Fully remote.",
     ),
     h1: L("Ingeniería de software", "Software engineering"),
   },
   about: {
     title: L("Sobre José Gutiérrez, fundador de CodeGurex", "About José Gutiérrez, founder of CodeGurex"),
     description: L(
-      "Soy José Alejandro Gutiérrez Guerrero, desarrollador de software autodidacta en Manta, Ecuador, enfocado en seguridad de aplicaciones y código abierto.",
-      "I am José Alejandro Gutiérrez Guerrero, a self-taught software developer in Manta, Ecuador, focused on application security and open source.",
+      "Soy José Alejandro Gutiérrez Guerrero, desarrollador de software autodidacta enfocado en seguridad de aplicaciones, APIs y herramientas de código abierto.",
+      "I am José Alejandro Gutiérrez Guerrero, a self-taught software developer focused on application security, APIs and open-source security tools.",
     ),
     h1: L("Sobre mí", "About me"),
   },
@@ -106,7 +106,7 @@ export const WORK_SEO = {
   },
   crm: {
     title: L("CRM de ventas a medida para un fabricante | CodeGurex", "Custom sales CRM for a manufacturer | CodeGurex"),
-    h1: L("CRM de ventas a medida para un fabricante ecuatoriano", "Custom sales CRM for an Ecuadorian manufacturer"),
+    h1: L("CRM de ventas a medida para un fabricante", "Custom sales CRM for a manufacturer"),
   },
   brisel: {
     title: L("BRISEL: catálogo mayorista con pedido por WhatsApp", "BRISEL: wholesale catalog with WhatsApp orders"),
@@ -117,8 +117,8 @@ export const WORK_SEO = {
     h1: L("CostFlow: sistema de ventas, inventario y fiados para pequeños negocios", "CostFlow: sales, inventory and store-credit system for small businesses"),
   },
   adulam: {
-    title: L("Página web para consultorio médico en Manta | CodeGurex", "Medical practice website in Ecuador | CodeGurex"),
-    h1: L("Página web para el Consultorio Médico Familiar ADULAM en Manta", "Website for the ADULAM family medical practice in Manta"),
+    title: L("Página web para consultorio médico familiar | CodeGurex", "Family medical practice website | CodeGurex"),
+    h1: L("Página web para el Consultorio Médico Familiar ADULAM", "Website for the ADULAM family medical practice"),
   },
   psicoquiz: {
     title: L("PsicoQuiz: app web educativa de psicopatología", "PsicoQuiz: educational web app | CodeGurex"),
@@ -128,4 +128,17 @@ export const WORK_SEO = {
     title: L("Rediseño de CodeGurex.com: velocidad y seguridad", "CodeGurex.com redesign: speed and security"),
     h1: L("CodeGurex.com: rendimiento, SEO y seguridad en un sitio estático", "CodeGurex.com: performance, SEO and security on a static site"),
   },
+};
+
+// Service pages: titles aimed at what people search for, in any country.
+export const SERVICE_SEO = {
+  "application-security": L("Pruebas de seguridad de aplicaciones web | CodeGurex", "Web Application Security Testing | CodeGurex"),
+  "api-security": L("Pruebas de seguridad de APIs REST | CodeGurex", "API Security Testing (REST & Supabase) | CodeGurex"),
+  "infrastructure-security": L("Seguridad de infraestructura web y cloud | CodeGurex", "Web & Cloud Infrastructure Security | CodeGurex"),
+  "ai-application-security": L("Seguridad de aplicaciones con IA y LLM | CodeGurex", "LLM & AI Application Security Review | CodeGurex"),
+  websites: L("Desarrollo de sitios web profesionales | CodeGurex", "Professional Website Development | CodeGurex"),
+  "web-applications": L("Desarrollo de aplicaciones web y SaaS | CodeGurex", "Web App & SaaS Development | CodeGurex"),
+  "custom-systems": L("Desarrollo de software a medida | CodeGurex", "Custom Software Development | CodeGurex"),
+  "apis-integrations": L("Desarrollo de APIs e integraciones | CodeGurex", "API Development & Integrations | CodeGurex"),
+  automation: L("Automatización de procesos de negocio | CodeGurex", "Business Process Automation | CodeGurex"),
 };

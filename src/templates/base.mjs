@@ -1,6 +1,6 @@
 import { SITE, ROUTES, NAV, UI, STATUS, STATUS_TONE, LOCALE } from "../content/site.mjs";
 
-export const ASSET_VERSION = "7";
+export const ASSET_VERSION = "8";
 
 /* ---------- Helpers ---------- */
 export const esc = (value) =>
@@ -26,7 +26,7 @@ export const projectPath = (p, lang) => `${ROUTES.projects[lang]}${p.slug}/`;
 export const articlePath = (a, lang) => `${ROUTES.research[lang]}${a.slug[lang]}/`;
 
 export const dateLabel = (iso, lang) =>
-  new Date(`${iso}T12:00:00Z`).toLocaleDateString(lang === "es" ? "es-EC" : "en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString(lang === "es" ? "es" : "en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 
 /** Status: a dot plus text (never colour alone). */
 export const statusTag = (key, lang) => `<span class="status ${STATUS_TONE[key]}">${t(STATUS[key], lang)}</span>`;
@@ -66,8 +66,8 @@ function markPath() {
     .join("");
 }
 export const MARK_PATH = markPath();
-export const BRAND_BLUE = "#60A5FA";
-export const mark = (fill = BRAND_BLUE) =>
+export const BRAND_INK = "#111110";
+export const mark = (fill = "currentColor") =>
   `<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="${fill}" d="${MARK_PATH}"/></svg>`;
 
 const brand = (lang) =>
@@ -75,8 +75,8 @@ const brand = (lang) =>
 
 /* ---------- Header ---------- */
 function header(lang, current, alternate) {
-  const item = ([key, label], i) =>
-    `<li><a href="${route(key, lang)}"${current === key ? ' aria-current="page"' : ""}><span class="mono">0${i + 1}</span>${t(label, lang)}</a></li>`;
+  const item = ([key, label]) =>
+    `<li><a href="${route(key, lang)}"${current === key ? ' aria-current="page"' : ""}>${t(label, lang)}</a></li>`;
   return `<header class="site-header">
   <div class="wrap header-row">
     ${brand(lang)}
@@ -98,38 +98,28 @@ function header(lang, current, alternate) {
 function footer(lang) {
   const _ = tr(lang);
   const list = (items) => `<ul>${items.map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join("")}</ul>`;
-  const nav = (keys) => keys.map((k) => [route(k, lang), t((NAV.find(([key]) => key === k) || [k, { es: k, en: k }])[1], lang)]);
+  const nav = (k) => [route(k, lang), t(NAV.find(([key]) => key === k)[1], lang)];
   return `<footer class="site-footer">
   <div class="wrap">
     <div class="footer-top">
       <div class="footer-brand">
         ${brand(lang)}
-        <p class="mono tagline">${esc(UI.tagline)}</p>
-        <p>${t(UI.footerAbout, lang)}</p>
-        <p class="mono muted">${t(UI.location, lang)}</p>
+        <p class="tagline">${esc(UI.tagline)}</p>
       </div>
       <div class="footer-cols">
-        <div><h2 class="mono">${_("Práctica", "Practice")}</h2>${list([
-          ...nav(["cybersecurity"]),
-          [route("services", lang), _("Servicios", "Services")],
-          ...nav(["engineering"]),
-        ])}</div>
-        <div><h2 class="mono">${_("Laboratorio", "Lab")}</h2>${list([
-          ...nav(["openSource", "projects", "research"]),
-          [route("labs", lang), _("Experimentos", "Experiments")],
-        ])}</div>
+        <div><h2 class="mono">${_("Práctica", "Practice")}</h2>${list([nav("cybersecurity"), [route("services", lang), _("Servicios", "Services")], nav("engineering")])}</div>
+        <div><h2 class="mono">${_("Laboratorio", "Lab")}</h2>${list([nav("openSource"), nav("projects"), nav("research"), [route("labs", lang), _("Experimentos", "Experiments")]])}</div>
         <div><h2 class="mono">${_("Contacto", "Contact")}</h2><ul>
-          <li><a href="${route("contact", lang)}">${_("Escribirme", "Write to me")}</a></li>
           <li><a href="mailto:${SITE.email}">${SITE.email}</a></li>
-          <li>${external(SITE.github, "GitHub · gurexdev")}</li>
+          <li>${external(SITE.github, "GitHub")}</li>
           <li>${external(SITE.linkedin, "LinkedIn")}</li>
           <li><a href="${route("about", lang)}">${_("Sobre mí", "About me")}</a></li>
         </ul></div>
       </div>
     </div>
-    <div class="footer-bottom">
-      <p>${t(UI.footerNote, lang)}</p>
-      <p class="mono">© 2026 ${esc(SITE.person)} · <a href="${route("privacy", lang)}">${t(UI.privacy, lang)}</a> · <button type="button" data-consent-open>${t(UI.privacyPrefs, lang)}</button></p>
+    <div class="footer-bottom mono">
+      <p>© 2026 ${esc(SITE.person)}</p>
+      <p>${t(UI.location, lang)} · <a href="${route("privacy", lang)}">${t(UI.privacy, lang)}</a> · <button type="button" data-consent-open>${t(UI.privacyPrefs, lang)}</button></p>
     </div>
   </div>
 </footer>`;
@@ -140,8 +130,8 @@ export const CSP =
   "default-src 'self'; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; style-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests";
 
 const OG_ALT = {
-  es: "CodeGurex — Ciberseguridad, ingeniería y open source. José Alejandro Gutiérrez Guerrero, Manta, Ecuador",
-  en: "CodeGurex — Cybersecurity, engineering and open source. José Alejandro Gutiérrez Guerrero, Manta, Ecuador",
+  es: "CodeGurex — Seguridad de aplicaciones, ingeniería de software y open source, por José Alejandro Gutiérrez Guerrero",
+  en: "CodeGurex — Application security, software engineering and open source, by José Alejandro Gutiérrez Guerrero",
 };
 
 /** Split any paragraph longer than ~45 words at sentence boundaries (readability guardrail). */
@@ -194,8 +184,8 @@ export function page({ lang, paths, current, title, description, body, schema = 
 <meta name="description" content="${esc(description)}">
 <meta name="robots" content="${robots}">
 <meta name="author" content="${esc(SITE.person)}">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0B1020">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F5F4F0">
 ${canonical ? `<link rel="canonical" href="${absolute(self)}">
 <link rel="alternate" hreflang="es" href="${absolute(paths.es)}">
 <link rel="alternate" hreflang="en" href="${absolute(paths.en)}">
@@ -259,11 +249,12 @@ export function personSchema(lang) {
     description: tx(UI.footerAbout, lang),
     email: `mailto:${SITE.email}`,
     image: `${SITE.origin}/favicon-512.png`,
-    address: { "@type": "PostalAddress", addressLocality: "Manta", addressRegion: "Manabí", addressCountry: "EC" },
     knowsAbout: [
       "Application security",
       "API security",
+      "Web application security testing",
       "OWASP Top 10",
+      "OWASP ASVS",
       "Row Level Security",
       "PostgreSQL",
       "Supabase",
@@ -322,17 +313,15 @@ export function crumbs(lang, trail) {
     .join("")}</ol></nav>`;
 }
 
-/** Page hero: breadcrumb, kicker, h1, lead and an optional side block. */
+/** Page hero: breadcrumb, kicker, h1, a one-line lead and an optional side block. */
 export function hero({ lang, trail, kicker = "", h1, lead = "", side = "" }) {
   return `<section class="page-hero">
   <div class="wrap">
     ${crumbs(lang, trail)}
+    ${kicker ? `<p class="kicker mono">${kicker}</p>` : ""}
+    <h1>${h1}</h1>
     <div class="hero-grid${side ? "" : " solo"}">
-      <div>
-        ${kicker ? `<p class="kicker mono">${kicker}</p>` : ""}
-        <h1>${h1}</h1>
-        ${lead ? `<p class="lead">${lead}</p>` : ""}
-      </div>
+      <div>${lead ? `<p class="lead">${lead}</p>` : ""}</div>
       ${side}
     </div>
   </div>
@@ -389,16 +378,12 @@ export function picture(base, alt, { eager = false, sizes = "(min-width: 1024px)
 export function closing(lang, { track = "", service = "" } = {}) {
   const _ = tr(lang);
   const q = (tk, sv) => `${route("contact", lang)}${tk ? `?track=${tk}${sv ? `&amp;service=${sv}` : ""}` : ""}`;
-  return `<section class="section closing" aria-labelledby="closing-title">
-  <div class="wrap closing-grid">
-    <div>
-      <p class="kicker mono">${_("Siguiente paso", "Next step")}</p>
-      <h2 id="closing-title">${_("Cuéntame qué necesitas revisar o construir.", "Tell me what you need reviewed or built.")}</h2>
-      <p>${_("Respondo personalmente, en español o inglés, con un siguiente paso concreto o con un no claro si no es algo que pueda hacer bien.", "I reply personally, in Spanish or English, with a concrete next step — or a clear no if it is not something I can do well.")}</p>
-    </div>
+  return `<section class="closing" aria-labelledby="closing-title">
+  <div class="wrap">
+    <h2 id="closing-title">${_("¿Algo que revisar o construir?", "Something to review or build?")}</h2>
     <div class="closing-actions">
-      <a class="btn" href="${q(track || "security", service)}">${track === "engineering" ? _("Proponer un proyecto", "Propose a project") : _("Solicitar una revisión de seguridad", "Request a security review")}</a>
-      <a class="btn btn-line" href="${q(track === "engineering" ? "security" : "engineering")}">${track === "engineering" ? _("Solicitar una revisión de seguridad", "Request a security review") : _("Proponer un proyecto de software", "Propose a software project")}</a>
+      <a class="btn btn-invert" href="${q(track || "security", service)}">${track === "engineering" ? _("Proponer un proyecto", "Propose a project") : _("Solicitar una revisión", "Request a review")}</a>
+      <a class="closing-mail" href="mailto:${SITE.email}">${SITE.email}</a>
     </div>
   </div>
 </section>`;

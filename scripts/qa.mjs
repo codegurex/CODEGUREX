@@ -95,10 +95,18 @@ for (const [label, viewport] of viewports) {
   await page.keyboard.press("Escape");
   expect(!(await page.isVisible("#mobile-nav")), "mobile menu closes with Escape");
 
-  // Root redirects to the Spanish home.
+  // Root sends each browser to its language: English (the x-default) here, Spanish below.
   await page.goto(base + "/");
-  await page.waitForURL(/\/es\/$/);
-  expect(page.url().endsWith("/es/"), "root redirects to /es/");
+  await page.waitForURL(/\/en\/$/);
+  expect(page.url().endsWith("/en/"), "root redirects an English browser to /en/");
+  {
+    const esContext = await browser.newContext({ locale: "es-ES" });
+    const esPage = await esContext.newPage();
+    await esPage.goto(base + "/");
+    await esPage.waitForURL(/\/es\/$/);
+    expect(esPage.url().endsWith("/es/"), "root redirects a Spanish browser to /es/");
+    await esContext.close();
+  }
 
   // Open-source catalog: search, status filter and empty state.
   const visibleItems = () => page.$$eval("[data-catalog] [data-item]", (els) => els.filter((e) => !e.hidden).length);
