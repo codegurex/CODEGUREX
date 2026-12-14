@@ -5,35 +5,36 @@ import { L } from "./site.mjs";
 // ["ol", [items]] ["code", language, source] ["note", text] ["links", [[serviceOrWorkId, kind]]]
 
 export const AUTHOR = {
-  name: "Jose Alejandro Gutierrez Guerrero",
-  role: L("CEO y fundador de CodeGurex", "CEO & Founder, CodeGurex"),
+  name: "José Alejandro Gutiérrez Guerrero",
+  role: L("Desarrollador de software · Seguridad de aplicaciones", "Software developer · Application security"),
 };
 
 export const ARTICLES = [
   {
     id: "choose-software-company",
-    slug: L("como-elegir-empresa-desarrollo-software-ecuador", "how-to-choose-a-software-development-company"),
-    title: L("Cómo elegir una empresa de software en Ecuador", "How to choose a software development company"),
+    slug: L("como-elegir-desarrollador-software", "how-to-choose-a-software-developer"),
+    title: L("Cómo elegir quién desarrolla tu software", "How to choose who builds your software"),
     h1: L(
-      "Cómo elegir una empresa de desarrollo de software en Ecuador: 9 preguntas antes de firmar",
-      "How to choose a software development company: 9 questions to ask before you sign",
+      "Cómo elegir quién desarrolla tu software: 9 preguntas antes de firmar",
+      "How to choose who builds your software: 9 questions to ask before you sign",
     ),
     description: L(
-      "Nueve preguntas para elegir una empresa de desarrollo de software en Ecuador: propiedad del código, seguridad, pruebas, soporte y señales de alerta.",
-      "Nine questions to ask before hiring a software development company: code ownership, security, testing, support and the red flags to watch for.",
+      "Nueve preguntas para elegir a un desarrollador o una empresa de software: propiedad del código, seguridad, pruebas, soporte y señales de alerta.",
+      "Nine questions to ask before hiring a software developer or company: code ownership, security, testing, support and the red flags to watch for.",
     ),
     published: "2026-11-15",
+    updated: "2026-12-14",
     topic: L("Desarrollo de software", "Software development"),
-    related: [["service", "web-applications"], ["service", "saas-development"], ["work", "crm"]],
+    related: [["service", "web-applications"], ["service", "custom-systems"], ["project", "crm"]],
     body: [
       ["p", L(
-        "Contratar software a medida es una decisión cara de revertir. Si el proveedor desaparece, si el código no es tuyo o si el sistema no protege los datos de tus clientes, el problema aparece meses después, cuando ya dependes de él. Estas son las preguntas que haríamos nosotros si estuviéramos del otro lado de la mesa.",
-        "Commissioning custom software is an expensive decision to undo. If the provider disappears, if the code is not yours or if the system does not protect your customers' data, the problem shows up months later, when you already depend on it. These are the questions we would ask if we were on the other side of the table.",
+        "Contratar software a medida es una decisión cara de revertir. Si el proveedor desaparece, si el código no es tuyo o si el sistema no protege los datos de tus clientes, el problema aparece meses después, cuando ya dependes de él. Estas son las preguntas que yo haría si estuviera del otro lado de la mesa.",
+        "Commissioning custom software is an expensive decision to undo. If the provider disappears, if the code is not yours or if the system does not protect your customers' data, the problem shows up months later, when you already depend on it. These are the questions I would ask if I were on the other side of the table.",
       )],
       ["h2", L("1. ¿Han construido algo parecido y lo puedo ver?", "1. Have you built something similar, and can I see it?")],
       ["p", L(
-        "Pide proyectos en uso, no capturas sueltas. Una demo pública, un sitio en producción o un repositorio dicen más que un logotipo en una presentación. Pregunta también qué parte hizo exactamente la empresa: no es lo mismo diseñar una pantalla que construir la base de datos, los permisos y el despliegue.",
-        "Ask for projects in use, not loose screenshots. A public demo, a live site or a repository says more than a logo on a slide. Also ask what exactly the company built: designing a screen is not the same as building the database, the permissions and the deployment.",
+        "Pide proyectos en uso, no capturas sueltas. Una demo pública, un sitio en producción o un repositorio dicen más que un logotipo en una presentación. Pregunta también qué parte hizo exactamente el proveedor: no es lo mismo diseñar una pantalla que construir la base de datos, los permisos y el despliegue.",
+        "Ask for projects in use, not loose screenshots. A public demo, a live site or a repository says more than a logo on a slide. Also ask what exactly the provider built: designing a screen is not the same as building the database, the permissions and the deployment.",
       )],
       ["h2", L("2. ¿El código y las cuentas quedan a mi nombre?", "2. Will the code and accounts be in my name?")],
       ["p", L(
@@ -52,8 +53,8 @@ export const ARTICLES = [
       )],
       ["h2", L("5. ¿Quién revisa la seguridad?", "5. Who reviews security?")],
       ["p", L(
-        "Las cabeceras de seguridad, las contraseñas, los secretos y las dependencias desactualizadas son la causa de muchos incidentes. Una empresa que también hace evaluaciones de seguridad suele detectar estos fallos antes de publicar, porque sabe dónde buscarlos.",
-        "Security headers, passwords, secrets and outdated dependencies cause many incidents. A company that also performs security assessments tends to catch these issues before release, because it knows where to look.",
+        "Las cabeceras de seguridad, las contraseñas, los secretos y las dependencias desactualizadas son la causa de muchos incidentes. Quien también hace evaluaciones de seguridad suele detectar estos fallos antes de publicar, porque sabe dónde buscarlos.",
+        "Security headers, passwords, secrets and outdated dependencies cause many incidents. Someone who also performs security assessments tends to catch these issues before release, because it knows where to look.",
       )],
       ["h2", L("6. ¿Cómo se divide el proyecto y cuándo veo avances?", "6. How is the project phased, and when do I see progress?")],
       ["p", L(
@@ -84,8 +85,8 @@ export const ARTICLES = [
         L("Piden contraseñas o accesos por chat sin un proceso definido.", "They ask for passwords or access over chat with no defined process."),
       ]],
       ["p", L(
-        "En CodeGurex respondemos estas preguntas por escrito antes de empezar. Si estás evaluando un proyecto, podemos revisarlo contigo sin compromiso.",
-        "At CodeGurex we answer these questions in writing before we start. If you are evaluating a project, we can review it with you, no strings attached.",
+        "Yo respondo estas preguntas por escrito antes de empezar. Si estás evaluando un proyecto, puedo revisarlo contigo sin compromiso.",
+        "I answer these questions in writing before I start. If you are evaluating a project, I can review it with you, no strings attached.",
       )],
     ],
   },
@@ -99,8 +100,9 @@ export const ARTICLES = [
       "What a web pentest is, how it differs from an automated scan, how the process works step by step, what you receive and when to schedule one.",
     ),
     published: "2026-11-15",
+    updated: "2026-12-14",
     topic: L("Ciberseguridad", "Cybersecurity"),
-    related: [["service", "application-security"], ["service", "api-security"], ["work", "security-lab"]],
+    related: [["service", "application-security"], ["service", "api-security"], ["tool", "port-scanner"]],
     body: [
       ["p", L(
         "Un pentest web —o prueba de penetración— es una evaluación autorizada: un especialista busca fallos de seguridad explotables en tu aplicación, igual que lo haría un atacante. La diferencia es que trabaja con permiso, con un alcance acordado y para que corrijas esos fallos antes de que alguien los aproveche.",
@@ -163,12 +165,13 @@ export const ARTICLES = [
       "How to use Row Level Security in Supabase and PostgreSQL so each SaaS customer only sees their own data, with example policies and how to test them.",
     ),
     published: "2026-11-15",
+    updated: "2026-12-14",
     topic: L("SaaS y bases de datos", "SaaS & databases"),
-    related: [["service", "saas-development"], ["service", "api-security"], ["work", "prez"], ["work", "barbus"]],
+    related: [["service", "web-applications"], ["service", "api-security"], ["project", "prez"], ["project", "barbus"]],
     body: [
       ["p", L(
-        "En un SaaS multi-tenant, muchas empresas comparten la misma base de datos. El error más grave que puede tener es que un cliente vea los datos de otro. En productos como BARBUS y PREZ resolvemos ese riesgo en la capa que no se puede saltar: la propia base de datos, con Row Level Security (RLS).",
-        "In a multi-tenant SaaS, many companies share one database. The most serious bug it can have is one customer seeing another's data. In products such as BARBUS and PREZ we address that risk at the layer that cannot be bypassed: the database itself, using Row Level Security (RLS).",
+        "En un SaaS multi-tenant, muchas empresas comparten la misma base de datos. El error más grave que puede tener es que un cliente vea los datos de otro. En productos como BARBUS y PREZ resuelvo ese riesgo en la capa que no se puede saltar: la propia base de datos, con Row Level Security (RLS).",
+        "In a multi-tenant SaaS, many companies share one database. The most serious bug it can have is one customer seeing another's data. In products such as BARBUS and PREZ I address that risk at the layer that cannot be bypassed: the database itself, using Row Level Security (RLS).",
       )],
       ["h2", L("Por qué no basta con filtrar en la aplicación", "Why filtering in the application is not enough")],
       ["p", L(
@@ -225,8 +228,8 @@ with check (
       ]],
       ["h2", L("Cómo probar que funciona", "How to prove it works")],
       ["p", L(
-        "Una política que no se prueba es una suposición. En PREZ usamos pgTAP para escribir pruebas que se ejecutan contra la base de datos: un usuario de la organización A intenta leer, crear, editar y borrar datos de la organización B, y cada intento debe fallar. Esas pruebas corren en cada cambio, así una migración nueva no puede abrir un hueco sin que lo notemos.",
-        "An untested policy is an assumption. In PREZ we use pgTAP to write tests that run against the database: a user from organization A tries to read, create, update and delete organization B's data, and every attempt must fail. Those tests run on every change, so a new migration cannot open a gap unnoticed.",
+        "Una política que no se prueba es una suposición. En PREZ uso pgTAP para escribir pruebas que se ejecutan contra la base de datos: un usuario de la organización A intenta leer, crear, editar y borrar datos de la organización B, y cada intento debe fallar. Esas pruebas corren en cada cambio, así una migración nueva no puede abrir un hueco sin que nadie lo note.",
+        "An untested policy is an assumption. In PREZ I use pgTAP to write tests that run against the database: a user from organization A tries to read, create, update and delete organization B's data, and every attempt must fail. Those tests run on every change, so a new migration cannot open a gap unnoticed.",
       )],
       ["p", L(
         "Además, Supabase ofrece un asesor de seguridad que avisa de tablas sin RLS y de funciones con permisos demasiado amplios. Vale la pena revisarlo antes de cada lanzamiento.",
@@ -251,12 +254,13 @@ with check (
       "Twelve security checks to run before publishing a website: HTTPS, security headers, forms, dependencies, backups, privacy and more.",
     ),
     published: "2026-11-15",
+    updated: "2026-12-14",
     topic: L("Ciberseguridad", "Cybersecurity"),
-    related: [["service", "web-development"], ["service", "cloud-security"], ["work", "codegurex-com"]],
+    related: [["service", "websites"], ["service", "infrastructure-security"], ["project", "codegurex-com"]],
     body: [
       ["p", L(
-        "Una página web corporativa parece de bajo riesgo, pero es la puerta de entrada de tu empresa: recibe datos de contacto, carga scripts de terceros y representa tu marca. Esta es la lista que aplicamos antes de publicar nuestros propios sitios, incluido codegurex.com.",
-        "A corporate website looks low-risk, but it is your company's front door: it receives contact details, loads third-party scripts and represents your brand. This is the checklist we apply before publishing our own sites, including codegurex.com.",
+        "Una página web corporativa parece de bajo riesgo, pero es la puerta de entrada de tu empresa: recibe datos de contacto, carga scripts de terceros y representa tu marca. Esta es la lista que aplico antes de publicar mis propios sitios, incluido codegurex.com.",
+        "A corporate website looks low-risk, but it is your company's front door: it receives contact details, loads third-party scripts and represents your brand. This is the checklist I apply before publishing my own sites, including codegurex.com.",
       )],
       ["h2", L("Conexión y servidor", "Connection and server")],
       ["ol", [
@@ -288,52 +292,11 @@ with check (
         "Open your browser's developer tools, go to the Network tab, reload the page and check the document's response headers. If you do not see Content-Security-Policy and Strict-Transport-Security, your site has work to do. You can also run Lighthouse from Chrome to review best practices, accessibility and SEO in one report.",
       )],
       ["p", L(
-        "Si tu sitio ya está publicado y no sabes cómo está, podemos revisarlo: rendimiento, SEO técnico y seguridad en una sola evaluación.",
-        "If your site is already live and you are not sure where it stands, we can review it: performance, technical SEO and security in one assessment.",
+        "Si tu sitio ya está publicado y no sabes cómo está, puedo revisarlo con autorización: rendimiento, SEO técnico y seguridad.",
+        "If your site is already live and you are not sure where it stands, I can review it with your authorization: performance, technical SEO and security.",
       )],
     ],
   },
 ];
 
 // Primary-location landing page (HQ city). One page only: no city-swapped doorway pages.
-export const LOCAL_PAGE = {
-  slug: L("desarrollo-de-software-manta", "software-development-ecuador"),
-  title: L("Desarrollo de software y páginas web en Manta | CodeGurex", "Software development company in Ecuador | CodeGurex"),
-  h1: L("Desarrollo de software y páginas web en Manta, Ecuador", "Software development company in Manta, Ecuador"),
-  description: L(
-    "Empresa de desarrollo de software, páginas web y ciberseguridad en Manta, Manabí. Sistemas que hoy usan negocios de Manta, con atención en todo Ecuador.",
-    "Software development, web and cybersecurity company based in Manta, Ecuador. Systems used by local businesses, serving clients across Ecuador and abroad.",
-  ),
-  intro: L(
-    "CodeGurex nació en Manta. Desde 2022 desarrollamos sistemas que negocios de la ciudad usan todos los días: la página web y el sistema de documentos de un consultorio médico, software de gestión para barberías y el CRM de ventas de un fabricante de productos de limpieza.",
-    "CodeGurex was born in Manta, on Ecuador's Pacific coast. Since 2022 we have built systems that local businesses use every day: the website and document system of a medical practice, management software for barbershops and the sales CRM of a cleaning-products manufacturer.",
-  ),
-  sections: [
-    [
-      L("Qué hacemos para empresas de Manta y Manabí", "What we build for businesses in Ecuador"),
-      L(
-        "Páginas web corporativas que aparecen en Google y llevan a WhatsApp, sistemas para controlar ventas, inventario y caja, plataformas por suscripción y evaluaciones de seguridad para aplicaciones que manejan datos de clientes. Todo con el código a nombre de tu empresa.",
-        "Corporate websites that rank on Google and lead to WhatsApp, systems to track sales, inventory and cash, subscription platforms and security assessments for applications handling customer data. Always with the code in your company's name.",
-      ),
-    ],
-    [
-      L("Por qué trabajar con una empresa local", "Why work with an Ecuadorian team"),
-      L(
-        "Conocemos cómo trabaja un negocio en la ciudad: el cliente escribe por WhatsApp, el fiado se anota en un cuaderno y el inventario vive en Excel. Diseñamos el software para esa realidad, en español y con atención directa del equipo que lo construye.",
-        "We know how businesses here actually work: customers write on WhatsApp, store credit lives in a notebook and inventory lives in Excel. We design software for that reality, with direct access to the team that builds it, in Spanish or English and in a convenient time zone (GMT-5) for clients in the Americas.",
-      ),
-    ],
-    [
-      L("Más allá de Manta", "Beyond Manta"),
-      L(
-        "Trabajamos de forma remota con empresas de cualquier ciudad de Ecuador —Portoviejo, Guayaquil, Quito o Cuenca— y de otros países. Las reuniones son por videollamada y cada fase se revisa en un entorno de vista previa.",
-        "We work remotely with companies anywhere in Ecuador and in other countries. Meetings happen over video calls and every phase is reviewed in a preview environment.",
-      ),
-    ],
-  ],
-  faq: [
-    [L("¿Dónde está CodeGurex?", "Where is CodeGurex based?"), L("En Manta, provincia de Manabí, Ecuador. Atendemos de forma remota a clientes de todo el país y del exterior.", "In Manta, Manabí province, Ecuador. We serve clients remotely across the country and abroad.")],
-    [L("¿Hacen páginas web para negocios pequeños de Manta?", "Do you build websites for small businesses?"), L("Sí. Hemos desarrollado la página web de un consultorio médico de Manta y sistemas para barberías y pequeños negocios. Ajustamos el alcance al tamaño y presupuesto de cada empresa.", "Yes. We have built the website of a medical practice in Manta and systems for barbershops and small businesses. We size the scope to each company's budget.")],
-    [L("¿Puedo ver proyectos que hayan hecho en Manta?", "Can I see local projects?"), L("Sí. El sitio del Consultorio Médico Familiar ADULAM está publicado y su caso de estudio explica qué hicimos y cómo.", "Yes. The ADULAM family medical practice's website is live, and its case study explains what we built and how.")],
-  ],
-};

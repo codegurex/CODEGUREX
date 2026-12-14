@@ -89,25 +89,46 @@ for (const [label, viewport] of viewports) {
   });
 
   // Mobile menu opens, closes with Escape.
-  await page.goto(base + "/");
+  await page.goto(base + "/es/");
   await page.click(".menu-toggle");
   expect(await page.isVisible("#mobile-nav"), "mobile menu opens");
   await page.keyboard.press("Escape");
   expect(!(await page.isVisible("#mobile-nav")), "mobile menu closes with Escape");
 
-  // Work filters: AI shows the honest empty state; Cybersecurity filters the grid.
-  await page.goto(base + "/trabajo/");
-  await page.click('[data-filter="ai"]');
-  expect(await page.isVisible("[data-empty]"), "AI filter shows empty-state message");
-  await page.click('[data-filter="security"]');
-  const visible = await page.$$eval(".work-item", (els) => els.filter((e) => !e.hidden).length);
-  expect(visible === 3, `security filter shows 3 items (got ${visible})`);
+  // Root redirects to the Spanish home.
+  await page.goto(base + "/");
+  await page.waitForURL(/\/es\/$/);
+  expect(page.url().endsWith("/es/"), "root redirects to /es/");
+
+  // Open-source catalog: search, status filter and empty state.
+  const visibleItems = () => page.$$eval("[data-catalog] [data-item]", (els) => els.filter((e) => !e.hidden).length);
+  await page.goto(base + "/en/open-source/");
+  await page.fill("#q", "phishing");
+  expect((await visibleItems()) === 1, "search 'phishing' shows 1 tool");
+  await page.fill("#q", "");
+  await page.selectOption("#status-filter", "experimental");
+  expect((await visibleItems()) === 3, "experimental filter shows 3 tools");
+  await page.selectOption("#cat-filter", "networking");
+  expect((await visibleItems()) === 1, "networking filter shows 1 tool");
+  await page.fill("#q", "zzzz");
+  expect(await page.isVisible("[data-empty]"), "empty state shown when nothing matches");
+
+  // Projects: category chips.
+  await page.goto(base + "/es/projects/");
+  await page.click('[data-chip="security"]');
+  expect((await visibleItems()) === 1, "security chip shows 1 project");
+  await page.click('[data-chip=""]');
+  expect((await visibleItems()) === 8, "all chip shows 8 projects");
 
   // Contact form: query preselects the security track and service.
-  await page.goto(base + "/contacto/?track=secure&service=api-security");
-  expect(await page.isChecked('input[name="track"][value="secure"]'), "track preselected from URL");
+  await page.goto(base + "/es/contact/?track=security&service=api-security");
+  expect(await page.isChecked('input[name="track"][value="security"]'), "track preselected from URL");
   expect((await page.inputValue("#f-service")) === "api-security", "service preselected from URL");
   expect(await page.isVisible("[data-auth]"), "authorization checkbox shown for security track");
+  await page.check('input[name="track"][value="engineering"]');
+  expect(!(await page.isVisible("[data-auth]")), "authorization checkbox hidden for engineering track");
+  await page.check('input[name="track"][value="security"]');
+  await page.selectOption("#f-service", "api-security");
 
   // Validation errors on empty submit.
   await page.click('button[type="submit"]');

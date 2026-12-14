@@ -23,47 +23,49 @@
     window.matchMedia("(min-width: 1080px)").addEventListener("change", (e) => e.matches && setOpen(false));
   }
 
-  /* ---------- Hero drawing: highlight a layer ---------- */
-  document.querySelectorAll("[data-drawing]").forEach((fig) => {
-    const buttons = fig.querySelectorAll("[data-layer]");
-    const select = (layer) => {
-      if (layer) fig.dataset.focus = layer;
-      else delete fig.dataset.focus;
-      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.layer === layer)));
-    };
-    buttons.forEach((b) => {
-      b.addEventListener("click", () => select(fig.dataset.focus === b.dataset.layer ? null : b.dataset.layer));
-      b.addEventListener("mouseenter", () => {
-        if (!fig.dataset.locked) fig.dataset.focus = b.dataset.layer;
-      });
-      b.addEventListener("mouseleave", () => {
-        const pressed = fig.querySelector('[aria-pressed="true"]');
-        if (pressed) fig.dataset.focus = pressed.dataset.layer;
-        else delete fig.dataset.focus;
-      });
-    });
-  });
-
-  /* ---------- Work filters ---------- */
-  const filterBar = document.querySelector("[data-filters]");
-  const grid = document.querySelector("[data-work-grid]");
-  if (filterBar && grid) {
+  /* ---------- Catalog search and filters (open source, projects) ---------- */
+  const list = document.querySelector("[data-catalog]");
+  if (list) {
+    const items = [...list.querySelectorAll("[data-item]")];
+    const form = document.querySelector("[data-catalog-filters]");
+    const chips = document.querySelector("[data-chip-filters]");
     const empty = document.querySelector("[data-empty]");
     const status = document.querySelector("[data-filter-status]");
-    filterBar.addEventListener("click", (e) => {
-      const button = e.target.closest("button[data-filter]");
-      if (!button) return;
-      const key = button.dataset.filter;
-      filterBar.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+    const noun = form ? T(["herramienta", "herramientas"], ["tool", "tools"]) : T(["proyecto", "proyectos"], ["project", "projects"]);
+    const state = { q: "", category: "", status: "" };
+    const apply = () => {
+      const words = state.q.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/\s+/).filter(Boolean);
       let shown = 0;
-      grid.querySelectorAll(".work-item").forEach((item) => {
-        const match = key === "all" || item.dataset.disciplines.split(" ").includes(key);
+      items.forEach((item) => {
+        const text = (item.dataset.search || item.textContent).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        const match =
+          (!state.category || item.dataset.category === state.category) &&
+          (!state.status || item.dataset.status === state.status) &&
+          words.every((w) => text.includes(w));
         item.hidden = !match;
         if (match) shown++;
       });
       if (empty) empty.hidden = shown !== 0;
-      if (status) status.textContent = T(`${shown} proyectos`, `${shown} projects`);
-    });
+      if (status) status.textContent = `${shown} ${noun[shown === 1 ? 0 : 1]}`;
+    };
+    if (form) {
+      form.addEventListener("submit", (e) => e.preventDefault());
+      form.querySelectorAll("[data-filter-key]").forEach((input) =>
+        input.addEventListener("input", () => {
+          state[input.dataset.filterKey] = input.value.trim();
+          apply();
+        }),
+      );
+    }
+    if (chips) {
+      chips.addEventListener("click", (e) => {
+        const button = e.target.closest("button[data-chip]");
+        if (!button) return;
+        chips.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+        state.category = button.dataset.chip;
+        apply();
+      });
+    }
   }
 
   /* ---------- Contact form ---------- */
@@ -81,7 +83,9 @@
     const emailRequired = $("[data-email-required]");
 
     const params = new URLSearchParams(window.location.search);
-    if (params.get("track") === "secure") $('input[name="track"][value="secure"]').checked = true;
+    const aliases = { secure: "security", build: "engineering" };
+    const wantedTrack = aliases[params.get("track")] || params.get("track");
+    if (wantedTrack === "engineering" || wantedTrack === "security") $(`input[name="track"][value="${wantedTrack}"]`).checked = true;
 
     const track = () => form.querySelector('input[name="track"]:checked').value;
     const channel = () => form.querySelector('input[name="channel"]:checked').value;
@@ -97,9 +101,9 @@
         const first = service.querySelector(`optgroup[data-group="${current}"] option`);
         if (first) first.selected = true;
       }
-      auth.hidden = current !== "secure";
-      $("#f-auth").required = current === "secure";
-      const text = message.dataset[current === "secure" ? "hintSecure" : "hintBuild"];
+      auth.hidden = current !== "security";
+      $("#f-auth").required = current === "security";
+      const text = message.dataset[current === "security" ? "hintSecurity" : "hintEngineering"];
       hint.firstChild.textContent = `${text} `;
     };
     const wanted = params.get("service");
@@ -160,7 +164,7 @@
         firstInvalid.focus();
         return;
       }
-      if (track() === "secure" && !$("#f-auth").checked) {
+      if (track() === "security" && !$("#f-auth").checked) {
         statusEl.textContent = T("Confirma que tienes autorización sobre el sistema.", "Please confirm you are authorized for this system.");
         $("#f-auth").focus();
         return;
@@ -172,7 +176,7 @@
       }
       // Simple abuse controls: honeypot, minimum fill time and a cooldown.
       if ($("#f-website").value || Date.now() - started < 3000) {
-        statusEl.textContent = T("No pudimos preparar el mensaje. Inténtalo de nuevo.", "We could not prepare the message. Please try again.");
+        statusEl.textContent = T("No se pudo preparar el mensaje. Inténtalo de nuevo.", "The message could not be prepared. Please try again.");
         return;
       }
       if (Date.now() - lastSent < 20000) {
@@ -182,23 +186,22 @@
       lastSent = Date.now();
 
       const lines = [
-        T("Hola CodeGurex,", "Hello CodeGurex,"),
+        T("Hola José,", "Hello José,"),
         "",
-        `${T("Tipo", "Type")}: ${track() === "secure" ? T("Evaluación de seguridad", "Security assessment") : T("Proyecto de desarrollo", "Development project")}`,
-        `${T("Categoría", "Category")}: ${service.selectedOptions[0].textContent}`,
+        `${T("Tipo", "Type")}: ${track() === "security" ? T("Revisión de seguridad", "Security review") : T("Proyecto de software", "Software project")}`,
+        `${T("Servicio", "Service")}: ${service.selectedOptions[0].textContent}`,
         `${T("Nombre", "Name")}: ${clean(name.value)}`,
       ];
       const company = clean($("#f-company").value);
-      if (company) lines.push(`${T("Empresa", "Company")}: ${company}`);
+      if (company) lines.push(`${T("Organización", "Organization")}: ${company}`);
+      if (track() === "security") lines.push(T("Confirmo que tengo autorización sobre el sistema.", "I confirm I am authorized for this system."));
       if (emailValue) lines.push(`Email: ${emailValue}`);
-      const budget = $("#f-budget");
-      if (budget.value) lines.push(`${T("Presupuesto", "Budget")}: ${budget.selectedOptions[0].textContent}`);
       lines.push("", clean(message.value).slice(0, 1500));
       const text = lines.join("\n");
 
       let url;
       if (channel() === "email") {
-        const subject = track() === "secure" ? T("Solicitud de evaluación de seguridad", "Security assessment request") : T("Nuevo proyecto", "New project");
+        const subject = track() === "security" ? T("Solicitud de revisión de seguridad", "Security review request") : T("Nuevo proyecto de software", "New software project");
         url = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
         window.location.href = url;
       } else {
@@ -216,7 +219,7 @@
   const consent = window.cgConsent;
   const openers = document.querySelectorAll("[data-consent-open]");
   if (consent) {
-    const privacyHref = lang === "es" ? "/privacidad/" : "/en/privacy/";
+    const privacyHref = lang === "es" ? "/es/privacy/" : "/en/privacy/";
     const box = document.createElement("section");
     box.className = "consent";
     box.setAttribute("aria-labelledby", "consent-title");
@@ -224,8 +227,8 @@
       "¿Aceptas la analítica?",
       "Do you accept analytics?",
     )}</h2><p>${T(
-      "Usamos Google Analytics para saber qué páginas son útiles. Empieza desactivada y la publicidad personalizada nunca se activa.",
-      "We use Google Analytics to learn which pages are useful. It starts disabled and personalised advertising is never enabled.",
+      "Uso Google Analytics para saber qué páginas son útiles. Empieza desactivada y la publicidad personalizada nunca se activa.",
+      "I use Google Analytics to learn which pages are useful. It starts disabled and personalised advertising is never enabled.",
     )} <a href="${privacyHref}">${T("Política de privacidad", "Privacy policy")}</a></p><div class="actions"><button class="btn btn-small" type="button" data-choice="granted">${T(
       "Aceptar",
       "Accept",

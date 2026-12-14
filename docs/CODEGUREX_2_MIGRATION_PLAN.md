@@ -67,15 +67,15 @@ En inglés: `/en/solutions/` → `/en/services/`, `/en/work/*` → `/en/projects
 | Fase | Contenido | Archivos | Estado |
 |---|---|---|---|
 | 1 | Auditoría | `docs/CODEGUREX_2_*.md` | ✔ |
-| 2 | Sistema visual y arquitectura | `site.css`, `base.mjs`, `site.mjs` | Ejecución delegada |
-| 3 | Portada y navegación | `home.mjs`, `base.mjs` | Ejecución delegada |
-| 4 | Ciberseguridad y servicios | `services.mjs` (contenido y plantilla) | Ejecución delegada |
-| 5 | Catálogo Open Source | `opensource.mjs` (contenido y plantilla), `site.js` | Ejecución delegada |
-| 6 | Projects, Research y Labs | `work.mjs`, `articles.mjs`, `labs.mjs` y sus plantillas | Ejecución delegada |
-| 7 | Engineering, About y Contact | `company.mjs`, `contact.mjs` | Ejecución delegada |
-| 8 | Validación ES/EN | `validate.mjs` | Ejecución delegada |
-| 9 | SEO, accesibilidad, seguridad y rendimiento | `validate.mjs`, `qa.mjs`, Lighthouse, axe | Ejecución delegada |
-| 10 | QA final y PR | `README.md`, `docs/*` | Ejecución delegada |
+| 2 | Sistema visual y arquitectura | `site.css`, `base.mjs`, `site.mjs` | ✔ |
+| 3 | Portada y navegación | `home.mjs`, `base.mjs` | ✔ |
+| 4 | Ciberseguridad y servicios | `services.mjs` (contenido y plantilla) | ✔ |
+| 5 | Catálogo Open Source | `opensource.mjs` (contenido y plantilla), `site.js` | ✔ |
+| 6 | Projects, Research y Labs | `work.mjs`, `articles.mjs`, `labs.mjs` y sus plantillas | ✔ |
+| 7 | Engineering, About y Contact | `company.mjs`, `contact.mjs` | ✔ |
+| 8 | Validación ES/EN | `validate.mjs` | ✔ |
+| 9 | SEO, accesibilidad, seguridad y rendimiento | `validate.mjs`, `qa.mjs`, Lighthouse, axe | ✔ |
+| 10 | QA final y PR | `README.md`, `docs/*` | ✔ |
 
 Después de cada fase: build, validación y QA. El resultado de cada una queda en la descripción del PR.
 
@@ -102,4 +102,5 @@ Si algo falla tras el merge: revertir el commit del merge en `main` (GitHub → 
 3. GitHub: añadir `LICENSE` a `Gestor-Contrase-as`, `Detector-Phishing` y `Esc-ner-Puertos`; renombrarlos (por ejemplo `password-manager-cli`, `phishing-detector`, `port-scanner`) y publicar una release `v0.1.0`. Después, actualizar `src/content/opensource.mjs`.
 4. Pedir a una persona con inglés fluido que revise las páginas en `/en/`.
 5. Unificar el enlace de LinkedIn (`/in/codegurex` frente a `/in/gurexdev`).
-6. Concretar o quitar "IBM" y "Google" en la lista de formación.
+6. "IBM" y "Google" se retiraron de la lista de formación por ser vagos; si hay cursos concretos, añadirlos en `src/content/labs.mjs` (`LEARNING`).
+7. Si se renombran los repositorios, actualizar `repoName` en `src/content/opensource.mjs` (GitHub redirige los nombres antiguos, pero conviene enlazar el nuevo).

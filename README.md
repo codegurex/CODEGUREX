@@ -1,10 +1,10 @@
 <div align="center">
 
-# CODEGUREX
+# CodeGurex
 
-### Technology. Software. Security.
+### Cybersecurity. Engineering. Open Source.
 
-**Engineering digital solutions for a connected world.**
+**Desarrollo tecnología. Investigo seguridad. Construyo herramientas.**
 
 [codegurex.com](https://codegurex.com/) · [contacto@codegurex.com](mailto:contacto@codegurex.com)
 
@@ -12,35 +12,57 @@
 
 ---
 
-CodeGurex es una empresa independiente de ingeniería de software y ciberseguridad, fundada en Ecuador y con atención internacional. Diseñamos, desarrollamos y protegemos productos digitales, sistemas de negocio y aplicaciones inteligentes.
+CodeGurex es la práctica técnica independiente y el laboratorio de código abierto de **José Alejandro Gutiérrez Guerrero** (Manta, Ecuador). No es una agencia ni una empresa con equipo.
 
-| | Capacidad | Incluye |
+| Orden | Área | Qué incluye |
 |---|---|---|
-| **A** | Construir — ingeniería de software | Sitios corporativos, aplicaciones web, plataformas SaaS, sistemas de gestión y CRM |
-| **B** | Integrar — IA, APIs y automatización | APIs e integraciones, integración de IA, automatización de procesos |
-| **C** | Proteger — ciberseguridad | Seguridad de aplicaciones, APIs, IA y agentes, infraestructura y nube — *Security for the AI Era* |
-| **D** | Productos e innovación | CodeGurex Sentinel, BARBUS, CostFlow, herramientas internas |
+| 1 | **Ciberseguridad** (especialización principal) | Revisiones autorizadas de aplicaciones web, APIs, infraestructura web y funciones con IA |
+| 2 | **Open Source y laboratorio** | Herramientas propias publicadas en GitHub y experimentos defensivos |
+| 3 | **Ingeniería de software** (servicio comercial) | Sitios web, aplicaciones y SaaS, sistemas a medida, APIs e integraciones, automatización |
 
 ## Este repositorio
 
-El sitio corporativo bilingüe (ES en `/`, EN en `/en/`), generado como HTML estático sin dependencias de ejecución.
+Sitio bilingüe (`/es/` y `/en/`) generado como HTML estático, sin dependencias de ejecución.
 
 ```bash
-node build.mjs        # genera dist/
-node validate.mjs     # SEO, hreflang, enlaces, CSP, accesibilidad básica
-node scripts/qa.mjs   # QA en navegador (Playwright): responsive, consola, comportamiento
+node build.mjs        # genera dist/ (+ redirecciones y docs/cloudflare-redirects.csv)
+node validate.mjs     # SEO, hreflang, enlaces, CSP, identidad, secretos, accesibilidad básica
+NODE_PATH=/ruta/a/node_modules node scripts/qa.mjs   # QA en navegador (Playwright)
+node scripts/og.mjs   # regenera las imágenes Open Graph (Playwright)
 ```
+
+### Dónde está cada cosa
+
+| Ruta | Contenido |
+|---|---|
+| `src/content/site.mjs` | Datos globales, rutas, navegación, estados y mapa de URLs antiguas (`LEGACY_MAP`) |
+| `src/content/services.mjs` | 9 servicios con problema, alcance, método, entregables, limitaciones y requisitos |
+| `src/content/opensource.mjs` | Catálogo open source (verificado contra GitHub; valores desconocidos = `null`) |
+| `src/content/work.mjs` | Proyectos con estado, evidencia y capturas |
+| `src/content/articles.mjs` | Artículos de investigación |
+| `src/content/labs.mjs` | Experimentos privados y lo que estoy estudiando |
+| `src/content/engineering.mjs` | Métricas y tecnología contadas en los repositorios |
+| `src/content/seo.mjs` | Títulos y descripciones |
+| `src/templates/*.mjs` | Plantillas (funciones que devuelven HTML) |
+| `src/assets/` | CSS, JS (mejora progresiva), fuentes, imágenes |
+
+### Añadir una herramienta open source
+
+1. Publica el repositorio en `github.com/gurexdev` (idealmente con `LICENSE` y un GitHub Release).
+2. Añade una entrada a `TOOLS` en `src/content/opensource.mjs`. Deja `version`, `release` y `license` en `null` hasta que existan en GitHub.
+3. `node build.mjs && node validate.mjs`.
+
+## Documentación
 
 | Documento | Contenido |
 |---|---|
-| [docs/AUDIT.md](docs/AUDIT.md) | Auditoría de la empresa, inventario verificado de proyectos y estrategia |
-| [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) | Concepto, tokens, tipografía y componentes |
-| [docs/SECURITY.md](docs/SECURITY.md) | Revisión de seguridad y limitaciones |
-| [docs/TESTING.md](docs/TESTING.md) | Informe de pruebas |
-| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Despliegue, rollback y cómo añadir contenido |
-| [docs/SEO-PLAN.md](docs/SEO-PLAN.md) | Plan SEO y cambios aplicados |
-| [docs/LAUNCH-KIT.md](docs/LAUNCH-KIT.md) | Kit de lanzamiento: indexación, perfiles, enlaces y primeros clientes |
+| [docs/CODEGUREX_2_AUDIT.md](docs/CODEGUREX_2_AUDIT.md) | Auditoría previa a CodeGurex 2.0 |
+| [docs/CODEGUREX_2_ARCHITECTURE.md](docs/CODEGUREX_2_ARCHITECTURE.md) | Arquitectura de información, modelo de contenido y sistema visual |
+| [docs/CODEGUREX_2_MIGRATION_PLAN.md](docs/CODEGUREX_2_MIGRATION_PLAN.md) | Decisiones, mapa de URLs, riesgos, rollback y acciones del propietario |
+| [docs/cloudflare-redirects.csv](docs/cloudflare-redirects.csv) | Redirecciones 301 para Cloudflare Bulk Redirects (generado) |
+| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Despliegue y rollback |
+| [docs/SECURITY.md](docs/SECURITY.md) | Seguridad del sitio |
 
 ## Principio editorial
 
-Todo lo publicado es verificable. Cada proyecto y producto indica su estado (**disponible**, **en desarrollo**, **planificado**) y la evidencia que lo respalda. No se publican clientes, métricas, certificaciones ni capacidades que no se puedan demostrar.
+Todo lo publicado es verificable. Cada proyecto y herramienta indica su estado y la evidencia que lo respalda. No se publican clientes, métricas, certificaciones, versiones, licencias ni capacidades que no se puedan demostrar. Los servicios de seguridad requieren autorización escrita del propietario del sistema.

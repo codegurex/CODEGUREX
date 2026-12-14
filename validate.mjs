@@ -72,7 +72,19 @@ for (const [url, { file, html }] of pages) {
     }
   }
   // Retired assets must never come back (AI-generated imagery and excluded projects).
-  if (/(?:src|href|srcset)="[^"]*(?:Phishing|Escaner|Gestor\.|MediDocs|Hospitalario|corevo|codefinan)/i.test(html)) fail(file, "references a retired asset");
+  if (/(?:src|srcset)="[^"]*(?:Phishing|Escaner|Gestor\.|MediDocs|Hospitalario|corevo|codefinan)/i.test(html)) fail(file, "references a retired asset");
+  // Excluded projects must never be linked (owner's exclusion list).
+  if (/href="[^"]*(?:MediDocs-Pro|setdj|codegurex-path|DeLight|tahor-clean)/i.test(html)) fail(file, "links an excluded project");
+  // Secrets and private contact data must never ship.
+  if (/(ghp_[A-Za-z0-9]{20,}|github_pat_|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----)/.test(html)) fail(file, "looks like a secret");
+  if (/jossdevvv@/i.test(html)) fail(file, "exposes the owner's private email");
+  // Identity: an independent practice, not a company.
+  for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    if (/"@type":"(Organization|ProfessionalService|LocalBusiness|Corporation)"/.test(m[1])) fail(file, "schema implies a company (Organization/ProfessionalService)");
+  }
+  if (/\bCEO\b|nuestro equipo|\bour team\b|nuestra empresa|\bour company\b|nuestros clientes|\bour clients\b/i.test(html.replace(/<script[\s\S]*?<\/script>/g, ""))) fail(file, "company voice (CEO / our team / our company)");
+  // Repository links must point at the owner's GitHub account.
+  for (const m of html.matchAll(/href="https:\/\/github\.com\/([^"/]+)/g)) if (m[1] !== "gurexdev") fail(file, `GitHub link outside gurexdev: ${m[1]}`);
 
   if (isRedirect) {
     if (!/rel="canonical"/.test(html)) fail(file, "redirect stub must have a canonical to its target");

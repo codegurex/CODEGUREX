@@ -319,8 +319,8 @@ export const WORK = [
       "New website for a 24-hour medical practice: services with ready-made WhatsApp messages, directions and health tips with official sources. Works without JavaScript.",
     ),
     context: L(
-      "ADULAM es un consultorio de medicina general y atención familiar en Manta, Ecuador, con el que trabajamos desde 2022. Atiende de día en el consultorio y de noche con aviso previo, y sus pacientes llegan sobre todo por WhatsApp e Instagram. Este sitio reemplaza a la primera versión que desarrollamos para el consultorio.",
-      "ADULAM is a general and family-medicine practice in Manta, Ecuador, which we have worked with since 2022. It sees patients at the practice during the day and at night by prior contact, and most patients arrive through WhatsApp and Instagram. This site replaces the first version we built for the practice.",
+      "ADULAM es un consultorio de medicina general y atención familiar en Manta, Ecuador, con el que trabajo desde 2022. Atiende de día en el consultorio y de noche con aviso previo, y sus pacientes llegan sobre todo por WhatsApp e Instagram. Este sitio reemplaza a la primera versión que desarrollé para el consultorio.",
+      "ADULAM is a general and family-medicine practice in Manta, Ecuador, which I have worked with since 2022. It sees patients at the practice during the day and at night by prior contact, and most patients arrive through WhatsApp and Instagram. This site replaces the first version I built for the practice.",
     ),
     challenge: L(
       "Explicar con claridad algo poco común —atención 24 horas con reglas distintas de día y de noche—, guiar a pacientes hasta una dirección difícil de encontrar y publicar contenido de salud responsable, sin inventar datos ni recoger información clínica por canales inadecuados.",
@@ -426,19 +426,19 @@ export const WORK = [
     id: "codegurex-com",
     slug: L("codegurex-com", "codegurex-com"),
     name: "CodeGurex.com",
-    kind: L("Web corporativa, rendimiento y entrega segura", "Corporate website, performance and secure delivery"),
+    kind: L("Sitio propio, rendimiento y entrega segura", "Own website, performance and secure delivery"),
     sector: L("Tecnología · Proyecto propio", "Technology · In-house"),
     status: "production",
     year: "2026",
     disciplines: ["web", "security"],
     featured: false,
     summary: L(
-      "Nuestro propio sitio: rendimiento medido, entrega con políticas de seguridad y un sistema bilingüe generado sin dependencias.",
-      "Our own website: measured performance, delivery with security policies and a bilingual system generated with zero dependencies.",
+      "Mi propio sitio: rendimiento medido, entrega con políticas de seguridad y un sistema bilingüe generado sin dependencias.",
+      "My own website: measured performance, delivery with security policies and a bilingual system generated with zero dependencies.",
     ),
     context: L(
-      "La web debía representar a una empresa de ingeniería y seguridad sin exagerar capacidades y sin presentar el futuro como si ya existiera.",
-      "The site had to represent an engineering and security company without overstating capabilities or presenting the future as if it already existed.",
+      "La web debía representar una práctica independiente de ingeniería y seguridad sin exagerar capacidades y sin presentar el futuro como si ya existiera.",
+      "The site had to represent an independent engineering and security practice without overstating capabilities or presenting the future as if it already existed.",
     ),
     challenge: L(
       "Imágenes pesadas, contenido centrado en una sola división y capacidades sin estado explícito.",
@@ -458,6 +458,7 @@ export const WORK = [
       L("Analítica solo con consentimiento", "Analytics only with consent"),
       L("Formulario sin almacenamiento de datos", "Form with no data storage"),
       L("Redirecciones para URLs anteriores", "Redirects for previous URLs"),
+      L("Catálogo open source verificado contra GitHub", "Open-source catalog verified against GitHub"),
     ],
     stack: [
       [L("Generador estático (Node.js ESM)", "Static generator (Node.js ESM)"), L("Contenido bilingüe como datos y plantillas; cero dependencias en ejecución", "Bilingual content as data and templates; zero runtime dependencies")],
@@ -472,72 +473,13 @@ export const WORK = [
     basis: L("Repositorio público e historial de commits", "Public repository and commit history"),
     evidence: [[L("Código", "Code"), "github.com/gurexdev/codegurex"]],
     link: "https://github.com/gurexdev/codegurex",
-    images: [["codegurex-home", L("Portada de codegurex.com con el dibujo técnico del sistema en tres capas", "codegurex.com homepage with the three-layer system drawing")]],
-  },
-  {
-    id: "security-lab",
-    slug: L("laboratorio-seguridad", "security-lab"),
-    name: L("Laboratorio de seguridad", "Security lab"),
-    kind: L("Herramientas de seguridad en Python", "Security tooling in Python"),
-    sector: L("Ciberseguridad · Investigación propia", "Cybersecurity · In-house research"),
-    status: "published",
-    year: "2026",
-    disciplines: ["security"],
-    featured: false,
-    summary: L(
-      "Tres herramientas de código abierto: gestor de contraseñas cifrado, detector de phishing y escáner de puertos.",
-      "Three open-source Python tools: an encrypted password manager, a phishing detector and a port scanner, with documented limits.",
-    ),
-    context: L(
-      "Entender cómo funcionan los controles por dentro es parte de evaluarlos bien. Estas herramientas se construyen para aprender y enseñar, con avisos de uso responsable.",
-      "Understanding how controls work from the inside is part of assessing them well. These tools are built to learn and teach, with responsible-use notices.",
-    ),
-    challenge: L("Implementar primitivas y heurísticas correctas, sin dependencias innecesarias y con límites honestos.", "Implement sound primitives and heuristics, without unnecessary dependencies and with honest limitations."),
-    solution: L(
-      "Gestor de contraseñas CLI con cifrado autenticado (Fernet) y derivación PBKDF2-HMAC-SHA256 con 480.000 iteraciones; detector de phishing que puntúa URLs y correos con señales explicadas; escáner TCP concurrente con biblioteca estándar.",
-      "A CLI password manager with authenticated encryption (Fernet) and PBKDF2-HMAC-SHA256 key derivation at 480,000 iterations; a phishing detector that scores URLs and emails with explained signals; a concurrent TCP scanner built on the standard library.",
-    ),
-    architecture: [
-      [L("Gestor", "Vault"), ["Fernet", "PBKDF2 · 480k", L("Salt por bóveda", "Per-vault salt")]],
-      [L("Phishing", "Phishing"), [L("Heurísticas URL", "URL heuristics"), L("Análisis de correo", "Email analysis")]],
-      [L("Escáner", "Scanner"), ["socket", "ThreadPoolExecutor"]],
-    ],
-    features: [
-      L("Contraseña maestra nunca almacenada; verificador cifrado", "Master password never stored; encrypted verifier"),
-      L("Generador con el módulo secrets", "Generator using the secrets module"),
-      L("Detección de homógrafos, acortadores, IP literal y TLD sospechosos", "Detection of homographs, shorteners, literal IPs and suspicious TLDs"),
-      L("Escaneo concurrente con 100 hilos por defecto", "Concurrent scanning with 100 threads by default"),
-    ],
-    stack: [
-      ["Python", L("Biblioteca estándar en dos de las tres herramientas", "Standard library in two of the three tools")],
-      ["cryptography", L("Fernet y PBKDF2HMAC", "Fernet and PBKDF2HMAC")],
-    ],
-    code: `def derivar_clave(contrasena_maestra: str, salt: bytes) -> bytes:
-    kdf = PBKDF2HMAC(
-        algorithm=hashes.SHA256(),
-        length=32,
-        salt=salt,
-        iterations=ITERACIONES,  # 480_000
-    )
-    clave_bruta = kdf.derive(contrasena_maestra.encode("utf-8"))
-    return base64.urlsafe_b64encode(clave_bruta)`,
-    codeCaption: L("Fragmento real · gestor_contrasenas.py", "Actual excerpt · gestor_contrasenas.py"),
-    contribution: L("Diseño y desarrollo completo.", "Full design and development."),
-    results: [L("Código público con documentación de amenazas y limitaciones.", "Public code with documented threat model and limitations.")],
-    basis: L("Código fuente revisado", "Source code reviewed"),
-    evidence: [
-      [L("Gestor de contraseñas", "Password manager"), "github.com/gurexdev/Gestor-Contrase-as"],
-      [L("Detector de phishing", "Phishing detector"), "github.com/gurexdev/Detector-Phishing"],
-      [L("Escáner de puertos", "Port scanner"), "github.com/gurexdev/Esc-ner-Puertos"],
-    ],
-    link: "https://github.com/gurexdev",
-    images: [],
+    images: [["codegurex-home", L("Portada de codegurex.com 2.0: «Desarrollo tecnología. Investigo seguridad. Construyo herramientas.»", "codegurex.com 2.0 homepage: “I build technology. I research security. I create tools.”")]],
   },
 ];
 
 // Display order: strongest client-facing work first (visual impact and business value),
 // in-house experiments last.
-export const WORK_ORDER = ["brisel", "adulam", "prez", "crm", "barbus", "costflow", "psicoquiz", "codegurex-com", "security-lab"];
+export const WORK_ORDER = ["brisel", "adulam", "prez", "crm", "barbus", "costflow", "psicoquiz", "codegurex-com"];
 WORK.sort((a, b) => WORK_ORDER.indexOf(a.id) - WORK_ORDER.indexOf(b.id));
 
 // Other verified-by-owner work without a full case study yet.
@@ -550,3 +492,30 @@ export const INDEX_ONLY = [
     note: L("Documentado por el propietario; caso en preparación", "Documented by the owner; case study in preparation"),
   },
 ];
+
+// CodeGurex 2.0: one English slug per project (same in both languages) and a category.
+const PROJECT_META = {
+  prez: ["prez", "saas"],
+  barbus: ["barbus", "saas"],
+  crm: ["sales-crm", "saas"],
+  costflow: ["costflow", "saas"],
+  brisel: ["brisel-wholesale-catalog", "web"],
+  adulam: ["adulam-medical-practice", "web"],
+  psicoquiz: ["psicoquiz", "web"],
+  "codegurex-com": ["codegurex-com", "security"],
+};
+for (const item of WORK) {
+  const [slug, category] = PROJECT_META[item.id];
+  item.slug = slug;
+  item.category = category;
+}
+
+// Public, verifiable code that is not a full case study.
+INDEX_ONLY.push({
+  name: "CodeGurex Finance",
+  kind: L("Aplicación de finanzas personales y de negocio (uso propio)", "Personal and business finance app (own use)"),
+  stack: "Next.js · Supabase · Prisma",
+  status: "internal",
+  note: L("Repositorio público; sin despliegue público", "Public repository; no public deployment"),
+  link: "https://github.com/gurexdev/codegurex-finance",
+});
