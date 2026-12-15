@@ -134,6 +134,44 @@ ${list(ARTICLES, articlePath, (a) => a.description, "en")}
 `,
   );
 }
+// ---------- RSS feeds (one per language) for the articles ----------
+{
+  const { AUTHOR } = await import("./src/content/articles.mjs");
+  const x = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const rfc = (d) => new Date(`${d}T12:00:00Z`).toUTCString();
+  for (const lang of ["es", "en"]) {
+    const items = [...ARTICLES].sort((a, b) => b.published.localeCompare(a.published));
+    const self = `${SITE.origin}${ROUTES.research[lang]}feed.xml`;
+    await write(
+      `${ROUTES.research[lang]}feed.xml`,
+      `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel>
+<title>${x(lang === "es" ? "CodeGurex — Artículos de desarrollo y ciberseguridad" : "CodeGurex — Development and cybersecurity articles")}</title>
+<link>${SITE.origin}${ROUTES.research[lang]}</link>
+<atom:link href="${self}" rel="self" type="application/rss+xml"/>
+<description>${x(lang === "es" ? "Guías prácticas de Next.js, Supabase, APIs y ciberseguridad, con código probado." : "Practical guides on Next.js, Supabase, APIs and cybersecurity, with tested code.")}</description>
+<language>${lang}</language>
+<lastBuildDate>${rfc(items[0]?.updated || items[0]?.published || new Date().toISOString().slice(0, 10))}</lastBuildDate>
+${items
+  .map(
+    (a) => `<item>
+<title>${x(a.h1[lang])}</title>
+<link>${loc(articlePath(a, lang))}</link>
+<guid isPermaLink="true">${loc(articlePath(a, lang))}</guid>
+<pubDate>${rfc(a.published)}</pubDate>
+<category>${x(a.topic[lang])}</category>
+<dc:creator>${x(AUTHOR.name)}</dc:creator>
+<description>${x(a.description[lang])}</description>
+</item>`,
+  )
+  .join("\n")}
+</channel>
+</rss>
+`,
+    );
+  }
+}
 // IndexNow key file (public by design) so search engines can verify submissions.
 {
   const { INDEXNOW_KEY } = await import("./scripts/indexnow.mjs");

@@ -197,6 +197,7 @@ ${canonical ? `<link rel="canonical" href="${absolute(self)}">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/favicon-512.png">
 <link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="${lang === "es" ? "CodeGurex — Artículos" : "CodeGurex — Articles"}" href="${absolute(`${ROUTES.research[lang]}feed.xml`)}">
 <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="${ogType}">
 <meta property="og:site_name" content="CodeGurex">

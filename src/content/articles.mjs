@@ -2,7 +2,9 @@ import { L } from "./site.mjs";
 
 // Blog articles. Written from CodeGurex's verifiable experience; no invented prices,
 // client results or statistics. Block types: ["p", text] ["h2", text] ["ul", [items]]
-// ["ol", [items]] ["code", language, source] ["note", text] ["links", [[serviceOrWorkId, kind]]]
+// ["ol", [items]] ["code", language, source] ["note", text]
+// ["sources", [[label, url], ...]] (last block: official documentation the article relies on).
+// Editorial rules and the publishing procedure: docs/ARTICLES_PLAYBOOK.md.
 
 export const AUTHOR = {
   name: "José Alejandro Gutiérrez Guerrero",

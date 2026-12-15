@@ -85,8 +85,8 @@ for (const [url, { file, html }] of pages) {
     if (/"@type":"(Organization|ProfessionalService|LocalBusiness|Corporation)"/.test(m[1])) fail(file, "schema implies a company (Organization/ProfessionalService)");
   }
   if (/\bCEO\b|nuestro equipo|\bour team\b|nuestra empresa|\bour company\b|nuestros clientes|\bour clients\b/i.test(html.replace(/<script[\s\S]*?<\/script>/g, ""))) fail(file, "company voice (CEO / our team / our company)");
-  // Repository links must point at the owner's GitHub account.
-  for (const m of html.matchAll(/href="https:\/\/github\.com\/([^"/]+)/g)) if (m[1] !== "gurexdev") fail(file, `GitHub link outside gurexdev: ${m[1]}`);
+  // Repository links must point at the owner's GitHub account (article sources, class="src", are exempt).
+  for (const m of html.matchAll(/<a(?! class="src")[^>]*href="https:\/\/github\.com\/([^"/]+)/g)) if (m[1] !== "gurexdev") fail(file, `GitHub link outside gurexdev: ${m[1]}`);
 
   if (isRedirect) {
     if (!/rel="canonical"/.test(html)) fail(file, "redirect stub must have a canonical to its target");

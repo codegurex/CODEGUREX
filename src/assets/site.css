@@ -1616,6 +1616,44 @@ ol {
 .article-body .code {
   margin: 28px 0;
 }
+.article-body h2 {
+  scroll-margin-top: 96px;
+}
+.article-body .sources {
+  font-size: 1rem;
+  list-style: none;
+  padding-left: 0;
+}
+.article-body .sources a {
+  overflow-wrap: anywhere;
+}
+.toc {
+  margin: 0 0 40px;
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper-2);
+  font-size: 1rem;
+}
+.toc-title {
+  margin: 0 0 8px;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.article-body .toc ol {
+  margin: 0;
+  list-style: decimal;
+}
+.toc a {
+  color: var(--text);
+  text-decoration: none;
+}
+.toc a:hover {
+  color: var(--accent-ink);
+  text-decoration: underline;
+}
 
 /* ---------- Contact form ---------- */
 .contact-grid {
