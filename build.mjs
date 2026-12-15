@@ -14,7 +14,7 @@ import { home } from "./src/templates/home.mjs";
 import { cybersecurity, servicesIndex, serviceDetail } from "./src/templates/security.mjs";
 import { openSourceIndex, toolDetail, labs } from "./src/templates/opensource.mjs";
 import { projectsIndex, projectDetail } from "./src/templates/projects.mjs";
-import { researchIndex, article } from "./src/templates/research.mjs";
+import { researchIndex, article, rssPage } from "./src/templates/research.mjs";
 import { engineering, about } from "./src/templates/about.mjs";
 import { contact, privacy, notFound, redirectStub, rootPage } from "./src/templates/contact.mjs";
 
@@ -50,6 +50,7 @@ await add(ROUTES.projects, "0.8", projectsIndex);
 for (const w of WORK) await add(both((l) => projectPath(w, l)), "0.7", (lang) => projectDetail(w, lang));
 await add(ROUTES.research, "0.7", researchIndex);
 for (const a of ARTICLES) await add(both((l) => articlePath(a, l)), "0.7", (lang) => article(a, lang), a.updated || a.published);
+await add(both((l) => `${ROUTES.research[l]}rss/`), "0.3", rssPage);
 await add(ROUTES.labs, "0.5", labs);
 await add(ROUTES.engineering, "0.7", engineering);
 await add(ROUTES.about, "0.7", about);

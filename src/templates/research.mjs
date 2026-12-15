@@ -66,7 +66,7 @@ ${hero({
     "Guías prácticas de Next.js, Supabase, APIs y ciberseguridad, con código probado. Nuevos artículos cada martes y jueves.",
     "Practical guides on Next.js, Supabase, APIs and cybersecurity, with tested code. New articles every Tuesday and Thursday.",
   ),
-  side: `<p class="actions"><a class="btn btn-line" href="${ROUTES.research[lang]}feed.xml" type="application/rss+xml">${_("Suscribirse por RSS", "Subscribe via RSS")}</a></p>`,
+  side: `<p class="actions"><a class="btn btn-line" href="${ROUTES.research[lang]}rss/">${_("Suscribirse por RSS", "Subscribe via RSS")}</a></p>`,
 })}
 <section class="section" aria-labelledby="r-list">
   <div class="wrap">
@@ -168,5 +168,54 @@ ${closing(lang)}`;
       },
       breadcrumbSchema(lang, trail),
     ],
+  });
+}
+
+/* ---------- RSS subscription page (the XML feed itself is for feed readers) ---------- */
+export const feedUrl = (lang) => absolute(`${ROUTES.research[lang]}feed.xml`);
+
+export function rssPage(lang) {
+  const _ = tr(lang);
+  const paths = both((l) => `${ROUTES.research[l]}rss/`);
+  const url = feedUrl(lang);
+  const trail = [[route("research", lang), t(PAGE_SEO.research.h1, lang)], [paths[lang], "RSS"]];
+  const body = `
+${hero({
+  lang,
+  trail,
+  kicker: "RSS",
+  h1: _("Suscríbete a los artículos por RSS", "Subscribe to the articles via RSS"),
+  lead: _(
+    "Recibe cada artículo nuevo en tu lector de RSS, sin correos ni cuentas. Se publican los martes y jueves.",
+    "Get every new article in your feed reader, with no emails or accounts. New articles every Tuesday and Thursday.",
+  ),
+})}
+<section class="section" aria-labelledby="rss-how">
+  <div class="wrap">
+    ${secHead("01", "rss-how", _("Cómo suscribirte", "How to subscribe"))}
+    <div class="prose article-body">
+      <p>${_("Abre el feed directamente en uno de estos lectores:", "Open the feed directly in one of these readers:")}</p>
+      <p class="actions">${external(`https://feedly.com/i/subscription/feed%2F${encodeURIComponent(url)}`, _("Abrir en Feedly", "Open in Feedly"), "btn")} ${external(`https://www.inoreader.com/?add_feed=${encodeURIComponent(url)}`, _("Abrir en Inoreader", "Open in Inoreader"), "btn btn-line")}</p>
+      <p>${_("O copia esta dirección y pégala en cualquier lector de RSS (NetNewsWire, Thunderbird, Miniflux…):", "Or copy this address and paste it into any feed reader (NetNewsWire, Thunderbird, Miniflux…):")}</p>
+      <figure class="code"><figcaption class="mono">${_("Dirección del feed", "Feed address")}</figcaption><pre tabindex="0"><code>${esc(url)}</code></pre></figure>
+      <p>${_(
+        "Si abres esa dirección en el navegador verás código XML: es normal, el formato está pensado para los lectores de RSS.",
+        "If you open that address in a browser you will see XML code: that is expected, the format is meant for feed readers.",
+      )}</p>
+    </div>
+  </div>
+</section>
+${closing(lang)}`;
+  return page({
+    lang,
+    paths,
+    current: "research",
+    title: _("Suscribirse por RSS a los artículos | CodeGurex", "Subscribe to the articles via RSS | CodeGurex"),
+    description: _(
+      "Suscríbete por RSS a los artículos de CodeGurex sobre Next.js, Supabase, APIs y ciberseguridad. Nuevos artículos cada martes y jueves.",
+      "Subscribe via RSS to CodeGurex articles on Next.js, Supabase, APIs and cybersecurity. New articles every Tuesday and Thursday.",
+    ),
+    body,
+    schema: [breadcrumbSchema(lang, trail)],
   });
 }
