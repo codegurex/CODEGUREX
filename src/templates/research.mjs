@@ -22,6 +22,7 @@ import {
   SITE,
   absolute,
   WEBSITE_ID,
+  external,
 } from "./base.mjs";
 import { related } from "./refs.mjs";
 
@@ -31,13 +32,21 @@ const wordCount = (a, lang) =>
     .join(" ")
     .split(/\s+/).length;
 
+// Stable anchor ids for headings ("Cómo probar RLS" -> "como-probar-rls").
+export const anchor = (text) =>
+  text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
+
 function renderBlock(block, lang) {
   const [type, a, b] = block;
   if (type === "p") return `<p>${t(a, lang)}</p>`;
-  if (type === "h2") return `<h2>${t(a, lang)}</h2>`;
+  if (type === "h2") return `<h2 id="${anchor(tx(a, lang))}">${t(a, lang)}</h2>`;
   if (type === "ul") return `<ul>${a.map((i) => `<li>${t(i, lang)}</li>`).join("")}</ul>`;
   if (type === "ol") return `<ol>${a.map((i) => `<li>${t(i, lang)}</li>`).join("")}</ol>`;
   if (type === "note") return `<p class="notice">${t(a, lang)}</p>`;
+  if (type === "sources")
+    return `<h2 id="${lang === "es" ? "fuentes" : "sources"}">${lang === "es" ? "Fuentes" : "Sources"}</h2><ul class="sources">${a
+      .map(([label, href]) => `<li>${external(href, t(label, lang), "src")}</li>`)
+      .join("")}</ul>`;
   if (type === "code") return `<figure class="code"><figcaption class="mono">${lang === "es" ? "Ejemplo" : "Example"} · ${esc(a.toUpperCase())}</figcaption><pre tabindex="0"><code>${esc(b)}</code></pre></figure>`;
   return "";
 }
@@ -53,7 +62,11 @@ ${hero({
   trail,
   kicker: _("Artículos técnicos", "Technical articles"),
   h1: _("Artículos de ciberseguridad y desarrollo de software", "Cybersecurity and software development articles"),
-  lead: _("Notas técnicas escritas desde proyectos reales.", "Technical notes written from real projects."),
+  lead: _(
+    "Guías prácticas de Next.js, Supabase, APIs y ciberseguridad, con código probado. Nuevos artículos cada martes y jueves.",
+    "Practical guides on Next.js, Supabase, APIs and cybersecurity, with tested code. New articles every Tuesday and Thursday.",
+  ),
+  side: `<p class="actions"><a class="btn btn-line" href="${ROUTES.research[lang]}feed.xml" type="application/rss+xml">${_("Suscribirse por RSS", "Subscribe via RSS")}</a></p>`,
 })}
 <section class="section" aria-labelledby="r-list">
   <div class="wrap">
@@ -86,6 +99,16 @@ export function article(a, lang) {
   const paths = both((l) => articlePath(a, l));
   const trail = [[route("research", lang), t(PAGE_SEO.research.h1, lang)], [paths[lang], t(a.title, lang)]];
   const minutes = Math.max(3, Math.round(wordCount(a, lang) / 200));
+  const heads = a.body.filter((b) => b[0] === "h2");
+  const toc =
+    heads.length >= 3
+      ? `<nav class="toc" aria-labelledby="toc-title"><p class="toc-title mono" id="toc-title">${_("En este artículo", "In this article")}</p><ol>${heads
+          .map((h) => `<li><a href="#${anchor(tx(h[1], lang))}">${t(h[1], lang)}</a></li>`)
+          .join("")}</ol></nav>`
+      : "";
+  const more = ARTICLES.filter((x) => x.id !== a.id)
+    .sort((x, y) => (tx(y.topic, lang) === tx(a.topic, lang)) - (tx(x.topic, lang) === tx(a.topic, lang)) || y.published.localeCompare(x.published))
+    .slice(0, 3);
   const body = `
 <article>
 <section class="page-hero article-hero">
@@ -97,7 +120,7 @@ export function article(a, lang) {
   </div>
 </section>
 <section class="section">
-  <div class="wrap"><div class="prose article-body">${a.body.map((b) => renderBlock(b, lang)).join("")}</div></div>
+  <div class="wrap"><div class="prose article-body">${toc}${a.body.map((b) => renderBlock(b, lang)).join("")}</div></div>
 </section>
 </article>
 <section class="section" aria-labelledby="related-title">
@@ -106,6 +129,16 @@ export function article(a, lang) {
     ${related(a.related, lang)}
   </div>
 </section>
+${more.length ? `<section class="section" aria-labelledby="more-title">
+  <div class="wrap">
+    ${secHead("+", "more-title", _("Más artículos", "More articles"))}
+    <ol class="rows articles">${more
+      .map(
+        (x, i) => `<li><a class="row" href="${articlePath(x, lang)}"><span class="row-num mono">${pad(i)}</span><span class="row-main"><strong class="row-title">${t(x.h1, lang)}</strong></span><span class="row-meta mono">${t(x.topic, lang)}<br><time datetime="${x.published}">${dateLabel(x.published, lang)}</time></span><span class="row-go" aria-hidden="true">→</span></a></li>`,
+      )
+      .join("")}</ol>
+  </div>
+</section>` : ""}
 ${closing(lang)}`;
   return page({
     lang,
