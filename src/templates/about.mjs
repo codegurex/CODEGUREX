@@ -168,6 +168,8 @@ ${hero({
     ${ficha([
       ["GitHub", external(SITE.github, "github.com/gurexdev")],
       ["LinkedIn", external(SITE.linkedin, "linkedin.com/in/gurexdev")],
+      ["Facebook", external(SITE.facebook, "facebook.com/CodeGurex")],
+      ["Instagram", external(SITE.instagram, "@codegurex.co")],
       [_("Correo", "Email"), `<a href="mailto:${SITE.email}">${SITE.email}</a>`],
     ])}
   </div>

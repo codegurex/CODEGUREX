@@ -94,6 +94,8 @@ ${hero({
         ["WhatsApp", external(SITE.whatsapp, _("Escribir por WhatsApp", "Message on WhatsApp"))],
         ["GitHub", external(SITE.github, "gurexdev")],
         ["LinkedIn", external(SITE.linkedin, "gurexdev")],
+        ["Facebook", external(SITE.facebook, "CodeGurex")],
+        ["Instagram", external(SITE.instagram, "@codegurex.co")],
       ])}
       ${notice(_("No envíes contraseñas, tokens, llaves privadas ni datos de pacientes o clientes en el primer mensaje.", "Do not send passwords, tokens, private keys or patient/customer data in the first message."), "warn")}
       <ol class="steps-mini mono">

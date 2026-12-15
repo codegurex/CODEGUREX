@@ -116,6 +116,8 @@ function footer(lang) {
           <li><a href="mailto:${SITE.email}">${SITE.email}</a></li>
           <li>${external(SITE.github, "GitHub")}</li>
           <li>${external(SITE.linkedin, "LinkedIn")}</li>
+          <li>${external(SITE.facebook, "Facebook")}</li>
+          <li>${external(SITE.instagram, "Instagram")}</li>
           <li><a href="${route("about", lang)}">${_("Sobre mí", "About me")}</a></li>
         </ul></div>
       </div>
@@ -270,7 +272,7 @@ export function personSchema(lang) {
       "Cloudflare",
     ],
     knowsLanguage: ["es", "en"],
-    sameAs: [SITE.github, SITE.linkedin],
+    sameAs: [SITE.github, SITE.linkedin, SITE.facebook, SITE.instagram],
   };
 }
 

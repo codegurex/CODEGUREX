@@ -13,6 +13,8 @@ export const SITE = {
   whatsapp: "https://wa.me/593963223403",
   github: "https://github.com/gurexdev",
   linkedin: "https://www.linkedin.com/in/gurexdev/",
+  facebook: "https://www.facebook.com/CodeGurex/",
+  instagram: "https://www.instagram.com/codegurex.co/",
   analyticsId: "G-3NH66XEY32",
   updated: "2026-12-14",
 };
